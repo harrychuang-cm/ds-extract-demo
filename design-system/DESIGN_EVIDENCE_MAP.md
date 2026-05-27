@@ -1,0 +1,35 @@
+# Design Evidence Map
+
+This map traces every major Wise design-system decision back to the supplied
+mobile screenshots. The source set is screenshot-only; there is no production
+code, Figma metadata, or token file in the input.
+
+## Source Inventory
+
+| Source ID | Type | Path / URL / Node | Screen or state | Notes | Confidence |
+|---|---|---|---|---|---|
+| S0 | image | `ref/wise/screen-0.png` | Onboarding/auth splash | Full-height first-run screen with progress bar, globe/coin product artwork, display headline, login/register buttons, and Apple sign-in. Mobbin footer watermark is not part of the product UI. | High |
+| S1 | image | `ref/wise/screen-1.png` | Home, top content | Profile avatar, earn pill, visibility icon, "Introducing Interest" heading, maroon promotional tile, transfer calculator preview, fixed bottom navigation. | High |
+| S2 | image | `ref/wise/screen-2.png` | Home, lower content | Exchange-rate update row, recent contact, "Do more with Wise" horizontal promo cards, fixed bottom navigation. Top of screenshot appears scrolled/cropped. | High |
+| S3 | image | `ref/wise/screen-3.png` | Spending detail | Centered title top bar, circular back action, settings icon, month selector, summary metrics, category spending rows. | High |
+| S4 | image | `ref/wise/screen-4.png` | Cards tab | Cards heading, order-card pill, card carousel, circular card actions, inverse wallet button, manage-card divider, fixed bottom navigation. | High |
+
+## Evidence
+
+| Evidence ID | Source ID | Region | Observed pattern | Design decision | Affected output | Confidence |
+|---|---|---|---|---|---|---|
+| E01 | S0, S1, S2, S3, S4 | Whole app canvas | Product screens sit on a clean white background with near-black primary text and muted gray secondary text. | Default app surface is white; hierarchy comes from type weight, accent color, spacing, and occasional muted surfaces rather than colored page backgrounds. | `DESIGN_PRINCIPLES.md`, `DESIGN_ELEMENTS.md`, `tokens/tokens-ref.css`, `tokens/tokens-sys.css` | High |
+| E02 | S0, S1, S4 | Login/register buttons, earn/order pills, circular card action buttons | Primary actions use Wise lime fills with dark green/black labels. Shapes are pill or circular, with no border. | Primary action color is lime; primary action geometry is full pill or circle. | `COMPONENT_ACTION_BUTTON.md`, `COMPONENT_ICON_ACTION.md`, `tokens/tokens-comp.css` | High |
+| E03 | S1, S2, S3, S4 | Bottom nav active state, selected month, progress bar, line chart, settings icon | Active UI states use a deep green, usually on white. Lime is reserved for positive/action surfaces, not every active mark. | Separate `primary` lime from `active` dark green in system tokens. | `tokens/tokens-sys.css`, `INTERACTION_STATES.md`, `COMPONENT_BOTTOM_NAVIGATION.md` | High |
+| E04 | S0, S1, S3, S4 | Onboarding headline, screen titles, section headings, row labels | Typography is bold and direct: huge onboarding display text, large screen titles, heavy section labels, and strong numeric amounts. | Use a system sans stack with heavy weights; use display scale only for onboarding/hero moments, not normal UI labels. | `DESIGN_PRINCIPLES.md`, `DESIGN_ELEMENTS.md`, `tokens/tokens-sys.css` | High |
+| E05 | S1, S2, S3, S4 | Profile avatar, back button, visibility button, month dots, category icons, card actions | Circular containers are common for affordances and identity. Circles use subtle gray, lime, or pastel fills with simple line icons. | Define reusable circular icon action and avatar/token patterns. | `COMPONENT_ICON_ACTION.md`, `COMPONENT_TOP_APP_BAR.md`, `tokens/tokens-comp.css` | High |
+| E06 | S1, S2, S4 | Promotional tile, do-more tiles, card carousel | Large rounded rectangles carry color and product imagery. Corners are soft but not decorative blobs. Shadows are minimal and appear mainly under product card media. | Use rounded content tiles for promotional/media regions; avoid outlining every section. | `COMPONENT_PROMO_TILE.md`, `PAGE_COMPOSITION_RULES.md`, `ANTI_AI_STYLE_RULES.md` | High |
+| E07 | S1, S2, S4 | Bottom navigation | Fixed bottom navigation has four items, a thin top divider, icon above label, active dark green, inactive gray, and iOS home-indicator spacing. | Bottom navigation is a core shell component with fixed safe-area behavior and compact icon-label anatomy. | `COMPONENT_BOTTOM_NAVIGATION.md`, `PAGE_COMPOSITION_RULES.md`, `tokens/tokens-comp.css` | High |
+| E08 | S1, S2, S3, S4 | Top app regions | Top bars vary by context: home uses avatar/promo/visibility controls; detail uses circular back, centered title, settings icon; card tab uses right-aligned order pill. | Top app bar should be composed from avatar, text title, pill action, and icon action slots rather than one rigid layout. | `COMPONENT_TOP_APP_BAR.md`, `COMPONENT_INVENTORY.md`, `PAGE_COMPOSITION_RULES.md` | High |
+| E09 | S3 | Spending rows | Spending categories are flat rows, not cards: colored circular icon on left, bold label, small colored progress mark, right-aligned amount and percent. | Data rows remain on the page canvas with alignment and spacing; do not wrap each row in a card. | `COMPONENT_DATA_ROW.md`, `DESIGN_ELEMENTS.md`, `PAGE_COMPOSITION_RULES.md` | High |
+| E10 | S1, S2 | Promo content | Promotional surfaces use saturated maroon or yellow fields, large bold headlines, textured 3D/product artwork, and overlaid icon actions. | Marketing/promo components can use strong color blocks and bitmap/product media, but those treatments stay scoped to promo components. | `COMPONENT_PROMO_TILE.md`, `ANTI_AI_STYLE_RULES.md`, `tokens/tokens-comp.css` | High |
+| E11 | S2, S4 | Horizontal promo cards and card carousel | Carousels show a partial next item, indicating horizontal scrolling and edge cropping. | Preserve horizontal scroll affordances and partial next-item reveal for tile/card rails. | `PAGE_COMPOSITION_RULES.md`, `COMPONENT_PROMO_TILE.md` | High |
+| E12 | S2, S4 | Exchange update row, manage-card row, bottom nav divider | Hairline dividers and light gray outlines separate content; surfaces rarely use heavy borders. | Use outline tokens sparingly for separators, avatars, and inactive month circles. | `tokens/tokens-sys.css`, `INTERACTION_STATES.md` | High |
+| E13 | S1 | Transfer calculator preview | Muted gray-green rounded surface holds chart content; chart line and active dot use dark green. | Analytical preview surfaces use a muted surface fill and dark green data strokes. | `DESIGN_ELEMENTS.md`, `COMPONENT_INVENTORY.md`, `tokens/tokens-sys.css` | Medium |
+| E14 | S0, S4 | Apple sign-in and Apple Wallet button | External platform actions use near-black inverse containers, white labels, and platform iconography. | Add inverse action-button variant separate from lime primary actions. | `COMPONENT_ACTION_BUTTON.md`, `tokens/tokens-comp.css` | High |
+| E15 | S2 | Recent contact | Contact avatar is an outlined initials circle with a small lime Wise badge overlay and label below. | Avatar/contact patterns use neutral outlines plus a small branded badge only when needed. | `COMPONENT_INVENTORY.md`, `DESIGN_ELEMENTS.md` | Medium |

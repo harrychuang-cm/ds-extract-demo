@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System Documentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --doc-bg: #f7f7f4;
+      --doc-surface: #ffffff;
+      --doc-text: #141414;
+      --doc-muted: #5f625d;
+      --doc-border: #d9ddd6;
+      --doc-accent: #174a2a;
+      --doc-code-bg: #eef1eb;
+      --doc-shadow: 0 12px 32px rgba(20, 20, 20, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--doc-accent); }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 28px 20px;
+      border-right: 1px solid var(--doc-border);
+      background: var(--doc-surface);
+    }
+    main {
+      width: min(1120px, 100%);
+      padding: 40px 32px 80px;
+    }
+    .brand {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      color: var(--doc-muted);
+      font-size: 13px;
+      margin: 0 0 24px;
+    }
+    nav a {
+      display: block;
+      padding: 7px 0;
+      color: var(--doc-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    nav a:hover { color: var(--doc-text); }
+    .hero {
+      padding: 32px;
+      background: var(--doc-surface);
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      box-shadow: var(--doc-shadow);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1;
+      margin: 0 0 16px;
+      letter-spacing: 0;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .pill {
+      border: 1px solid var(--doc-border);
+      background: var(--doc-code-bg);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--doc-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      background: var(--doc-surface);
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat span {
+      color: var(--doc-muted);
+      font-size: 13px;
+    }
+    .panel {
+      padding: 28px;
+      background: var(--doc-surface);
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      margin: 0 0 20px;
+      overflow: hidden;
+    }
+    .panel h1, .panel h2, .panel h3, .panel h4 {
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin-top: 0;
+    }
+    .panel h1 { font-size: 34px; }
+    .panel h2 { font-size: 26px; margin-top: 28px; }
+    .panel h3 { font-size: 20px; margin-top: 24px; }
+    .panel p, .panel li { color: var(--doc-text); }
+    .muted { color: var(--doc-muted); }
+    .source {
+      display: inline-block;
+      color: var(--doc-muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    code {
+      background: var(--doc-code-bg);
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 0.92em;
+    }
+    pre {
+      overflow: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #1d211b;
+      color: #f5f7f2;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--doc-border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: var(--doc-code-bg);
+      color: var(--doc-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .swatch {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--doc-border);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    @media (max-width: 860px) {
+      .layout { display: block; }
+      aside {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--doc-border);
+      }
+      main { padding: 24px 16px 56px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero, .panel { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <p class="brand">Design System</p>
+      <p class="subtitle">Generated documentation</p>
+      <nav>
+        <a href="#overview">Overview</a><a href="#tokens">Tokens</a><a href="#doc-design-system-kickstart-md">Kickstart</a><a href="#doc-session-state-md">Session State</a><a href="#doc-design-evidence-map-md">Evidence Map</a><a href="#doc-design-principles-md">Design Principles</a><a href="#doc-design-elements-md">Design Elements</a><a href="#doc-token-architecture-md">Token Architecture</a><a href="#doc-component-inventory-md">Component Inventory</a><a href="#doc-component-spec-template-md">Component Spec Template</a><a href="#doc-interaction-states-md">Interaction States</a><a href="#doc-page-composition-rules-md">Page Composition</a><a href="#doc-anti-ai-style-rules-md">Anti-AI Style Rules</a><a href="#doc-component-action-button-md">COMPONENT ACTION BUTTON</a><a href="#doc-component-bottom-navigation-md">COMPONENT BOTTOM NAVIGATION</a><a href="#doc-component-data-row-md">COMPONENT DATA ROW</a><a href="#doc-component-icon-action-md">COMPONENT ICON ACTION</a><a href="#doc-component-product-card-md">COMPONENT PRODUCT CARD</a><a href="#doc-component-promo-tile-md">COMPONENT PROMO TILE</a><a href="#doc-component-top-app-bar-md">COMPONENT TOP APP BAR</a>
+        
+      </nav>
+    </aside>
+    <main>
+      <section class="hero" id="overview">
+        <h1>Design System Documentation</h1>
+        <p>This static reference was generated from <code>design-system/</code> Markdown files and <code>tokens/</code> CSS custom properties.</p>
+        <div class="meta">
+          <span class="pill">Generated 2026-05-26T03:50:57.432Z</span>
+          <span class="pill">18 documents</span>
+          <span class="pill">297 tokens</span>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Documentation summary">
+        <div class="stat"><strong>18</strong><span>Design-system documents</span></div>
+        <div class="stat"><strong>297</strong><span>Total tokens</span></div>
+        <div class="stat"><strong>0</strong><span>Missing expected docs</span></div>
+      </section>
+
+      <section id="tokens">
+        <section class="panel" id="reference-tokens">
+    <h2>Reference Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Token</th><th>Value</th><th>Resolved</th></tr></thead>
+      <tbody><tr>
+        <td><code>--md-ref-color-neutral-0</code></td>
+        <td><code>#ffffff</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-5</code></td>
+        <td><code>#f7f8f5</code></td>
+        <td><span class="swatch" style="background:#f7f8f5"></span><code>#f7f8f5</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-8</code></td>
+        <td><code>#eef1ec</code></td>
+        <td><span class="swatch" style="background:#eef1ec"></span><code>#eef1ec</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-12</code></td>
+        <td><code>#dcdfd9</code></td>
+        <td><span class="swatch" style="background:#dcdfd9"></span><code>#dcdfd9</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-25</code></td>
+        <td><code>#c7cac4</code></td>
+        <td><span class="swatch" style="background:#c7cac4"></span><code>#c7cac4</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-45</code></td>
+        <td><code>#777a75</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-60</code></td>
+        <td><code>#5f625d</code></td>
+        <td><span class="swatch" style="background:#5f625d"></span><code>#5f625d</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-95</code></td>
+        <td><code>#0e0f0c</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-neutral-100</code></td>
+        <td><code>#050505</code></td>
+        <td><span class="swatch" style="background:#050505"></span><code>#050505</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-lime-50</code></td>
+        <td><code>#b7ef8e</code></td>
+        <td><span class="swatch" style="background:#b7ef8e"></span><code>#b7ef8e</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-lime-60</code></td>
+        <td><code>#9fe870</code></td>
+        <td><span class="swatch" style="background:#9fe870"></span><code>#9fe870</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-lime-70</code></td>
+        <td><code>#85d957</code></td>
+        <td><span class="swatch" style="background:#85d957"></span><code>#85d957</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-green-80</code></td>
+        <td><code>#1d4d12</code></td>
+        <td><span class="swatch" style="background:#1d4d12"></span><code>#1d4d12</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-green-90</code></td>
+        <td><code>#153d0a</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-maroon-95</code></td>
+        <td><code>#3b0306</code></td>
+        <td><span class="swatch" style="background:#3b0306"></span><code>#3b0306</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-yellow-50</code></td>
+        <td><code>#fff176</code></td>
+        <td><span class="swatch" style="background:#fff176"></span><code>#fff176</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-blue-45</code></td>
+        <td><code>#8fa2da</code></td>
+        <td><span class="swatch" style="background:#8fa2da"></span><code>#8fa2da</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-blue-55</code></td>
+        <td><code>#9dbbf2</code></td>
+        <td><span class="swatch" style="background:#9dbbf2"></span><code>#9dbbf2</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-gray-35</code></td>
+        <td><code>#d8dbd6</code></td>
+        <td><span class="swatch" style="background:#d8dbd6"></span><code>#d8dbd6</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-peach-50</code></td>
+        <td><code>#f5be7f</code></td>
+        <td><span class="swatch" style="background:#f5be7f"></span><code>#f5be7f</code></td>
+      </tr><tr>
+        <td><code>--md-ref-color-pink-55</code></td>
+        <td><code>#ff818d</code></td>
+        <td><span class="swatch" style="background:#ff818d"></span><code>#ff818d</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-0</code></td>
+        <td><code>0px</code></td>
+        <td><code>0px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-2</code></td>
+        <td><code>2px</code></td>
+        <td><code>2px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-4</code></td>
+        <td><code>4px</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-6</code></td>
+        <td><code>6px</code></td>
+        <td><code>6px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-8</code></td>
+        <td><code>8px</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-10</code></td>
+        <td><code>10px</code></td>
+        <td><code>10px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-12</code></td>
+        <td><code>12px</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-24</code></td>
+        <td><code>24px</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-28</code></td>
+        <td><code>28px</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-32</code></td>
+        <td><code>32px</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-40</code></td>
+        <td><code>40px</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-48</code></td>
+        <td><code>48px</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-56</code></td>
+        <td><code>56px</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-space-64</code></td>
+        <td><code>64px</code></td>
+        <td><code>64px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-24</code></td>
+        <td><code>24px</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-28</code></td>
+        <td><code>28px</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-32</code></td>
+        <td><code>32px</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-40</code></td>
+        <td><code>40px</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-48</code></td>
+        <td><code>48px</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-56</code></td>
+        <td><code>56px</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-64</code></td>
+        <td><code>64px</code></td>
+        <td><code>64px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-80</code></td>
+        <td><code>80px</code></td>
+        <td><code>80px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-96</code></td>
+        <td><code>96px</code></td>
+        <td><code>96px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-112</code></td>
+        <td><code>112px</code></td>
+        <td><code>112px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-168</code></td>
+        <td><code>168px</code></td>
+        <td><code>168px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-240</code></td>
+        <td><code>240px</code></td>
+        <td><code>240px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-size-320</code></td>
+        <td><code>320px</code></td>
+        <td><code>320px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-0</code></td>
+        <td><code>0px</code></td>
+        <td><code>0px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-8</code></td>
+        <td><code>8px</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-14</code></td>
+        <td><code>14px</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-28</code></td>
+        <td><code>28px</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-radius-999</code></td>
+        <td><code>999px</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-typeface-sans</code></td>
+        <td><code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td>
+        <td><code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-12</code></td>
+        <td><code>12px</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-14</code></td>
+        <td><code>14px</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-16</code></td>
+        <td><code>16px</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-18</code></td>
+        <td><code>18px</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-20</code></td>
+        <td><code>20px</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-24</code></td>
+        <td><code>24px</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-28</code></td>
+        <td><code>28px</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-32</code></td>
+        <td><code>32px</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-40</code></td>
+        <td><code>40px</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-48</code></td>
+        <td><code>48px</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-font-size-56</code></td>
+        <td><code>56px</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-400</code></td>
+        <td><code>400</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-500</code></td>
+        <td><code>500</code></td>
+        <td><code>500</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-650</code></td>
+        <td><code>650</code></td>
+        <td><code>650</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-750</code></td>
+        <td><code>750</code></td>
+        <td><code>750</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-800</code></td>
+        <td><code>800</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-ref-weight-900</code></td>
+        <td><code>900</code></td>
+        <td><code>900</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-90</code></td>
+        <td><code>0.9</code></td>
+        <td><code>0.9</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-100</code></td>
+        <td><code>1</code></td>
+        <td><code>1</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-110</code></td>
+        <td><code>1.1</code></td>
+        <td><code>1.1</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-120</code></td>
+        <td><code>1.2</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-135</code></td>
+        <td><code>1.35</code></td>
+        <td><code>1.35</code></td>
+      </tr><tr>
+        <td><code>--md-ref-line-height-150</code></td>
+        <td><code>1.5</code></td>
+        <td><code>1.5</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-8</code></td>
+        <td><code>0.08</code></td>
+        <td><code>0.08</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-12</code></td>
+        <td><code>0.12</code></td>
+        <td><code>0.12</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-24</code></td>
+        <td><code>0.24</code></td>
+        <td><code>0.24</code></td>
+      </tr><tr>
+        <td><code>--md-ref-opacity-40</code></td>
+        <td><code>0.4</code></td>
+        <td><code>0.4</code></td>
+      </tr><tr>
+        <td><code>--md-ref-shadow-1</code></td>
+        <td><code>0 16px 36px rgba(14, 15, 12, 0.14)</code></td>
+        <td><code>0 16px 36px rgba(14, 15, 12, 0.14)</code></td>
+      </tr><tr>
+        <td><code>--md-ref-duration-120</code></td>
+        <td><code>120ms</code></td>
+        <td><code>120ms</code></td>
+      </tr><tr>
+        <td><code>--md-ref-duration-180</code></td>
+        <td><code>180ms</code></td>
+        <td><code>180ms</code></td>
+      </tr><tr>
+        <td><code>--md-ref-easing-standard</code></td>
+        <td><code>cubic-bezier(0.2, 0, 0, 1)</code></td>
+        <td><code>cubic-bezier(0.2, 0, 0, 1)</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+<section class="panel" id="system-tokens">
+    <h2>System Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Token</th><th>Value</th><th>Resolved</th></tr></thead>
+      <tbody><tr>
+        <td><code>--md-sys-color-background</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-background</code></td>
+        <td><code>var(--md-ref-color-neutral-95)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface</code></td>
+        <td><code>var(--md-ref-color-neutral-95)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-muted</code></td>
+        <td><code>var(--md-ref-color-neutral-8)</code></td>
+        <td><span class="swatch" style="background:#eef1ec"></span><code>#eef1ec</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-muted</code></td>
+        <td><code>var(--md-ref-color-neutral-95)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-raised</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-raised</code></td>
+        <td><code>var(--md-ref-color-neutral-95)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-surface-emphasis</code></td>
+        <td><code>var(--md-ref-color-maroon-95)</code></td>
+        <td><span class="swatch" style="background:#3b0306"></span><code>#3b0306</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-surface-emphasis</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-primary</code></td>
+        <td><code>var(--md-ref-color-lime-60)</code></td>
+        <td><span class="swatch" style="background:#9fe870"></span><code>#9fe870</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-primary</code></td>
+        <td><code>var(--md-ref-color-green-90)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-primary-soft</code></td>
+        <td><code>var(--md-ref-color-lime-50)</code></td>
+        <td><span class="swatch" style="background:#b7ef8e"></span><code>#b7ef8e</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-primary-soft</code></td>
+        <td><code>var(--md-ref-color-green-90)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-primary-strong</code></td>
+        <td><code>var(--md-ref-color-green-90)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-primary-strong</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-active</code></td>
+        <td><code>var(--md-ref-color-green-90)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-active</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-inverse</code></td>
+        <td><code>var(--md-ref-color-neutral-100)</code></td>
+        <td><span class="swatch" style="background:#050505"></span><code>#050505</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-inverse</code></td>
+        <td><code>var(--md-ref-color-neutral-0)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-highlight</code></td>
+        <td><code>var(--md-ref-color-yellow-50)</code></td>
+        <td><span class="swatch" style="background:#fff176"></span><code>#fff176</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-highlight</code></td>
+        <td><code>var(--md-ref-color-neutral-95)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-muted</code></td>
+        <td><code>var(--md-ref-color-neutral-60)</code></td>
+        <td><span class="swatch" style="background:#5f625d"></span><code>#5f625d</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-subtle</code></td>
+        <td><code>var(--md-ref-color-neutral-45)</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-outline</code></td>
+        <td><code>var(--md-ref-color-neutral-12)</code></td>
+        <td><span class="swatch" style="background:#dcdfd9"></span><code>#dcdfd9</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-outline-strong</code></td>
+        <td><code>var(--md-ref-color-neutral-25)</code></td>
+        <td><span class="swatch" style="background:#c7cac4"></span><code>#c7cac4</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-disabled</code></td>
+        <td><code>var(--md-ref-color-neutral-25)</code></td>
+        <td><span class="swatch" style="background:#c7cac4"></span><code>#c7cac4</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-on-disabled</code></td>
+        <td><code>var(--md-ref-color-neutral-45)</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-data-blue</code></td>
+        <td><code>var(--md-ref-color-blue-45)</code></td>
+        <td><span class="swatch" style="background:#8fa2da"></span><code>#8fa2da</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-data-blue-soft</code></td>
+        <td><code>var(--md-ref-color-blue-55)</code></td>
+        <td><span class="swatch" style="background:#9dbbf2"></span><code>#9dbbf2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-data-neutral</code></td>
+        <td><code>var(--md-ref-color-gray-35)</code></td>
+        <td><span class="swatch" style="background:#d8dbd6"></span><code>#d8dbd6</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-data-peach</code></td>
+        <td><code>var(--md-ref-color-peach-50)</code></td>
+        <td><span class="swatch" style="background:#f5be7f"></span><code>#f5be7f</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-data-pink</code></td>
+        <td><code>var(--md-ref-color-pink-55)</code></td>
+        <td><span class="swatch" style="background:#ff818d"></span><code>#ff818d</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-state-hover</code></td>
+        <td><code>var(--md-ref-color-neutral-8)</code></td>
+        <td><span class="swatch" style="background:#eef1ec"></span><code>#eef1ec</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-state-pressed</code></td>
+        <td><code>var(--md-ref-color-lime-70)</code></td>
+        <td><span class="swatch" style="background:#85d957"></span><code>#85d957</code></td>
+      </tr><tr>
+        <td><code>--md-sys-color-state-focus</code></td>
+        <td><code>var(--md-ref-color-green-90)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-none</code></td>
+        <td><code>var(--md-ref-space-0)</code></td>
+        <td><code>0px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-xxs</code></td>
+        <td><code>var(--md-ref-space-4)</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-xs</code></td>
+        <td><code>var(--md-ref-space-8)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-sm</code></td>
+        <td><code>var(--md-ref-space-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-md</code></td>
+        <td><code>var(--md-ref-space-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-lg</code></td>
+        <td><code>var(--md-ref-space-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-xl</code></td>
+        <td><code>var(--md-ref-space-32)</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-xxl</code></td>
+        <td><code>var(--md-ref-space-48)</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-screen-gutter</code></td>
+        <td><code>var(--md-ref-space-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-block-gap-sm</code></td>
+        <td><code>var(--md-ref-space-20)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-block-gap-md</code></td>
+        <td><code>var(--md-ref-space-32)</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-block-gap-lg</code></td>
+        <td><code>var(--md-ref-space-48)</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inline-gap-sm</code></td>
+        <td><code>var(--md-ref-space-8)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inline-gap-md</code></td>
+        <td><code>var(--md-ref-space-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inline-gap-lg</code></td>
+        <td><code>var(--md-ref-space-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inset-sm</code></td>
+        <td><code>var(--md-ref-space-12)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inset-md</code></td>
+        <td><code>var(--md-ref-space-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-inset-lg</code></td>
+        <td><code>var(--md-ref-space-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-control-inline-md</code></td>
+        <td><code>var(--md-ref-space-20)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-control-inline-lg</code></td>
+        <td><code>var(--md-ref-space-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-spacing-safe-area</code></td>
+        <td><code>var(--md-ref-space-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-none</code></td>
+        <td><code>var(--md-ref-radius-0)</code></td>
+        <td><code>0px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-sm</code></td>
+        <td><code>var(--md-ref-radius-8)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-md</code></td>
+        <td><code>var(--md-ref-radius-14)</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-lg</code></td>
+        <td><code>var(--md-ref-radius-20)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-xl</code></td>
+        <td><code>var(--md-ref-radius-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-shape-corner-full</code></td>
+        <td><code>var(--md-ref-radius-999)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-icon-sm</code></td>
+        <td><code>var(--md-ref-size-20)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-icon-md</code></td>
+        <td><code>var(--md-ref-size-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-icon-lg</code></td>
+        <td><code>var(--md-ref-size-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-touch-target</code></td>
+        <td><code>var(--md-ref-size-48)</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-control-md</code></td>
+        <td><code>var(--md-ref-size-48)</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-control-lg</code></td>
+        <td><code>var(--md-ref-size-56)</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-control-xl</code></td>
+        <td><code>var(--md-ref-size-64)</code></td>
+        <td><code>64px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-identity-md</code></td>
+        <td><code>var(--md-ref-size-56)</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-identity-lg</code></td>
+        <td><code>var(--md-ref-size-80)</code></td>
+        <td><code>80px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-fixed-region-md</code></td>
+        <td><code>var(--md-ref-size-96)</code></td>
+        <td><code>96px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-fixed-region-lg</code></td>
+        <td><code>var(--md-ref-size-112)</code></td>
+        <td><code>112px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-visual-region-sm</code></td>
+        <td><code>var(--md-ref-size-168)</code></td>
+        <td><code>168px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-visual-region-md</code></td>
+        <td><code>var(--md-ref-size-240)</code></td>
+        <td><code>240px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-size-visual-region-lg</code></td>
+        <td><code>var(--md-ref-size-320)</code></td>
+        <td><code>320px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typeface-brand</code></td>
+        <td><code>var(--md-ref-typeface-sans)</code></td>
+        <td><code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typeface-plain</code></td>
+        <td><code>var(--md-ref-typeface-sans)</code></td>
+        <td><code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-display-large-size</code></td>
+        <td><code>var(--md-ref-font-size-48)</code></td>
+        <td><code>48px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-display-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-90)</code></td>
+        <td><code>0.9</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-display-large-weight</code></td>
+        <td><code>var(--md-ref-weight-900)</code></td>
+        <td><code>900</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-headline-large-size</code></td>
+        <td><code>var(--md-ref-font-size-40)</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-headline-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-100)</code></td>
+        <td><code>1</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-headline-large-weight</code></td>
+        <td><code>var(--md-ref-weight-800)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-large-size</code></td>
+        <td><code>var(--md-ref-font-size-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-110)</code></td>
+        <td><code>1.1</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-large-weight</code></td>
+        <td><code>var(--md-ref-weight-800)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-medium-size</code></td>
+        <td><code>var(--md-ref-font-size-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-medium-line-height</code></td>
+        <td><code>var(--md-ref-line-height-120)</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-title-medium-weight</code></td>
+        <td><code>var(--md-ref-weight-750)</code></td>
+        <td><code>750</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-body-large-size</code></td>
+        <td><code>var(--md-ref-font-size-18)</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-body-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-135)</code></td>
+        <td><code>1.35</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-body-large-weight</code></td>
+        <td><code>var(--md-ref-weight-400)</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-large-size</code></td>
+        <td><code>var(--md-ref-font-size-18)</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-120)</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-large-weight</code></td>
+        <td><code>var(--md-ref-weight-750)</code></td>
+        <td><code>750</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-medium-size</code></td>
+        <td><code>var(--md-ref-font-size-16)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-medium-line-height</code></td>
+        <td><code>var(--md-ref-line-height-120)</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-medium-weight</code></td>
+        <td><code>var(--md-ref-weight-650)</code></td>
+        <td><code>650</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-small-size</code></td>
+        <td><code>var(--md-ref-font-size-14)</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-small-line-height</code></td>
+        <td><code>var(--md-ref-line-height-120)</code></td>
+        <td><code>1.2</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-label-small-weight</code></td>
+        <td><code>var(--md-ref-weight-650)</code></td>
+        <td><code>650</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-large-size</code></td>
+        <td><code>var(--md-ref-font-size-28)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-large-line-height</code></td>
+        <td><code>var(--md-ref-line-height-110)</code></td>
+        <td><code>1.1</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-large-weight</code></td>
+        <td><code>var(--md-ref-weight-800)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-medium-size</code></td>
+        <td><code>var(--md-ref-font-size-24)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-medium-line-height</code></td>
+        <td><code>var(--md-ref-line-height-110)</code></td>
+        <td><code>1.1</code></td>
+      </tr><tr>
+        <td><code>--md-sys-typescale-number-medium-weight</code></td>
+        <td><code>var(--md-ref-weight-800)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-sys-state-hover-opacity</code></td>
+        <td><code>var(--md-ref-opacity-8)</code></td>
+        <td><code>0.08</code></td>
+      </tr><tr>
+        <td><code>--md-sys-state-pressed-opacity</code></td>
+        <td><code>var(--md-ref-opacity-12)</code></td>
+        <td><code>0.12</code></td>
+      </tr><tr>
+        <td><code>--md-sys-state-disabled-opacity</code></td>
+        <td><code>var(--md-ref-opacity-40)</code></td>
+        <td><code>0.4</code></td>
+      </tr><tr>
+        <td><code>--md-sys-state-focus-ring-width</code></td>
+        <td><code>var(--md-ref-space-2)</code></td>
+        <td><code>2px</code></td>
+      </tr><tr>
+        <td><code>--md-sys-elevation-floating</code></td>
+        <td><code>var(--md-ref-shadow-1)</code></td>
+        <td><code>0 16px 36px rgba(14, 15, 12, 0.14)</code></td>
+      </tr><tr>
+        <td><code>--md-sys-motion-duration-short</code></td>
+        <td><code>var(--md-ref-duration-120)</code></td>
+        <td><code>120ms</code></td>
+      </tr><tr>
+        <td><code>--md-sys-motion-duration-medium</code></td>
+        <td><code>var(--md-ref-duration-180)</code></td>
+        <td><code>180ms</code></td>
+      </tr><tr>
+        <td><code>--md-sys-motion-easing-standard</code></td>
+        <td><code>var(--md-ref-easing-standard)</code></td>
+        <td><code>cubic-bezier(0.2, 0, 0, 1)</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+<section class="panel" id="component-tokens">
+    <h2>Component Tokens</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Token</th><th>Value</th><th>Resolved</th></tr></thead>
+      <tbody><tr>
+        <td><code>--md-comp-action-button-primary-container-color</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#9fe870"></span><code>#9fe870</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-primary-label-color</code></td>
+        <td><code>var(--md-sys-color-on-primary)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-inverse-container-color</code></td>
+        <td><code>var(--md-sys-color-inverse)</code></td>
+        <td><span class="swatch" style="background:#050505"></span><code>#050505</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-inverse-label-color</code></td>
+        <td><code>var(--md-sys-color-on-inverse)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-container-height</code></td>
+        <td><code>var(--md-sys-size-control-lg)</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-container-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-full)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-padding-inline</code></td>
+        <td><code>var(--md-sys-spacing-control-inline-lg)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-gap</code></td>
+        <td><code>var(--md-sys-spacing-inline-gap-md)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-label-font</code></td>
+        <td><code>var(--md-sys-typeface-plain)</code></td>
+        <td><code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-label-size</code></td>
+        <td><code>var(--md-sys-typescale-label-large-size)</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-label-weight</code></td>
+        <td><code>var(--md-sys-typescale-label-large-weight)</code></td>
+        <td><code>750</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-focus-ring-color</code></td>
+        <td><code>var(--md-sys-color-state-focus)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-pressed-container-color</code></td>
+        <td><code>var(--md-sys-color-state-pressed)</code></td>
+        <td><span class="swatch" style="background:#85d957"></span><code>#85d957</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-disabled-container-color</code></td>
+        <td><code>var(--md-sys-color-disabled)</code></td>
+        <td><span class="swatch" style="background:#c7cac4"></span><code>#c7cac4</code></td>
+      </tr><tr>
+        <td><code>--md-comp-action-button-disabled-label-color</code></td>
+        <td><code>var(--md-sys-color-on-disabled)</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-primary-container-color</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#9fe870"></span><code>#9fe870</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-muted-container-color</code></td>
+        <td><code>var(--md-sys-color-surface-muted)</code></td>
+        <td><span class="swatch" style="background:#eef1ec"></span><code>#eef1ec</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-transparent-container-color</code></td>
+        <td><code>var(--md-sys-color-surface)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-emphasis-container-color</code></td>
+        <td><code>var(--md-sys-color-surface-emphasis)</code></td>
+        <td><span class="swatch" style="background:#3b0306"></span><code>#3b0306</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-icon-color</code></td>
+        <td><code>var(--md-sys-color-primary-strong)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-muted-icon-color</code></td>
+        <td><code>var(--md-sys-color-on-surface-muted)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-inverse-icon-color</code></td>
+        <td><code>var(--md-sys-color-on-surface-emphasis)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-size</code></td>
+        <td><code>var(--md-sys-size-control-lg)</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-icon-size</code></td>
+        <td><code>var(--md-sys-size-icon-md)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-full)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-icon-action-focus-ring-color</code></td>
+        <td><code>var(--md-sys-color-state-focus)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-container-color</code></td>
+        <td><code>var(--md-sys-color-surface)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-top-divider-color</code></td>
+        <td><code>var(--md-sys-color-outline)</code></td>
+        <td><span class="swatch" style="background:#dcdfd9"></span><code>#dcdfd9</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-height</code></td>
+        <td><code>var(--md-sys-size-fixed-region-lg)</code></td>
+        <td><code>112px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-safe-area</code></td>
+        <td><code>var(--md-sys-spacing-safe-area)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-item-gap</code></td>
+        <td><code>var(--md-sys-spacing-xxs)</code></td>
+        <td><code>4px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-icon-size</code></td>
+        <td><code>var(--md-sys-size-icon-lg)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-active-icon-color</code></td>
+        <td><code>var(--md-sys-color-active)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-active-label-color</code></td>
+        <td><code>var(--md-sys-color-active)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-inactive-icon-color</code></td>
+        <td><code>var(--md-sys-color-subtle)</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-inactive-label-color</code></td>
+        <td><code>var(--md-sys-color-subtle)</code></td>
+        <td><span class="swatch" style="background:#777a75"></span><code>#777a75</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-label-size</code></td>
+        <td><code>var(--md-sys-typescale-label-small-size)</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-label-weight-active</code></td>
+        <td><code>var(--md-sys-typescale-label-medium-weight)</code></td>
+        <td><code>650</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-label-weight-inactive</code></td>
+        <td><code>var(--md-sys-typescale-body-large-weight)</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-comp-bottom-navigation-focus-ring-color</code></td>
+        <td><code>var(--md-sys-color-state-focus)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-container-color</code></td>
+        <td><code>var(--md-sys-color-background)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-title-color</code></td>
+        <td><code>var(--md-sys-color-on-background)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-title-size</code></td>
+        <td><code>var(--md-sys-typescale-title-large-size)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-title-weight</code></td>
+        <td><code>var(--md-sys-typescale-title-large-weight)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-height</code></td>
+        <td><code>var(--md-sys-size-fixed-region-md)</code></td>
+        <td><code>96px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-padding-inline</code></td>
+        <td><code>var(--md-sys-spacing-screen-gutter)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-action-gap</code></td>
+        <td><code>var(--md-sys-spacing-inline-gap-md)</code></td>
+        <td><code>12px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-avatar-size</code></td>
+        <td><code>var(--md-sys-size-identity-md)</code></td>
+        <td><code>56px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-avatar-border-color</code></td>
+        <td><code>var(--md-sys-color-outline-strong)</code></td>
+        <td><span class="swatch" style="background:#c7cac4"></span><code>#c7cac4</code></td>
+      </tr><tr>
+        <td><code>--md-comp-top-app-bar-avatar-text-color</code></td>
+        <td><code>var(--md-sys-color-muted)</code></td>
+        <td><span class="swatch" style="background:#5f625d"></span><code>#5f625d</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-primary-container-color</code></td>
+        <td><code>var(--md-sys-color-surface-emphasis)</code></td>
+        <td><span class="swatch" style="background:#3b0306"></span><code>#3b0306</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-primary-label-color</code></td>
+        <td><code>var(--md-sys-color-on-surface-emphasis)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-highlight-container-color</code></td>
+        <td><code>var(--md-sys-color-highlight)</code></td>
+        <td><span class="swatch" style="background:#fff176"></span><code>#fff176</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-highlight-label-color</code></td>
+        <td><code>var(--md-sys-color-on-highlight)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-xl)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-padding</code></td>
+        <td><code>var(--md-sys-spacing-inset-lg)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-gap</code></td>
+        <td><code>var(--md-sys-spacing-block-gap-sm)</code></td>
+        <td><code>20px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-min-height</code></td>
+        <td><code>var(--md-sys-size-visual-region-md)</code></td>
+        <td><code>240px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-title-size</code></td>
+        <td><code>var(--md-sys-typescale-headline-large-size)</code></td>
+        <td><code>40px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-title-weight</code></td>
+        <td><code>var(--md-sys-typescale-display-large-weight)</code></td>
+        <td><code>900</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-body-size</code></td>
+        <td><code>var(--md-sys-typescale-body-large-size)</code></td>
+        <td><code>18px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-body-weight</code></td>
+        <td><code>var(--md-sys-typescale-body-large-weight)</code></td>
+        <td><code>400</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-overlay-action-color</code></td>
+        <td><code>var(--md-sys-color-primary)</code></td>
+        <td><span class="swatch" style="background:#9fe870"></span><code>#9fe870</code></td>
+      </tr><tr>
+        <td><code>--md-comp-promo-tile-overlay-icon-color</code></td>
+        <td><code>var(--md-sys-color-primary-strong)</code></td>
+        <td><span class="swatch" style="background:#153d0a"></span><code>#153d0a</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-container-color</code></td>
+        <td><code>var(--md-sys-color-background)</code></td>
+        <td><span class="swatch" style="background:#ffffff"></span><code>#ffffff</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-label-color</code></td>
+        <td><code>var(--md-sys-color-on-background)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-supporting-color</code></td>
+        <td><code>var(--md-sys-color-muted)</code></td>
+        <td><span class="swatch" style="background:#5f625d"></span><code>#5f625d</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-amount-color</code></td>
+        <td><code>var(--md-sys-color-on-background)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-icon-color</code></td>
+        <td><code>var(--md-sys-color-on-background)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-icon-container-size</code></td>
+        <td><code>var(--md-sys-size-identity-lg)</code></td>
+        <td><code>80px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-icon-size</code></td>
+        <td><code>var(--md-sys-size-icon-lg)</code></td>
+        <td><code>28px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-icon-container-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-full)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-gap</code></td>
+        <td><code>var(--md-sys-spacing-inline-gap-lg)</code></td>
+        <td><code>16px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-block-gap</code></td>
+        <td><code>var(--md-sys-spacing-block-gap-md)</code></td>
+        <td><code>32px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-label-size</code></td>
+        <td><code>var(--md-sys-typescale-title-medium-size)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-label-weight</code></td>
+        <td><code>var(--md-sys-typescale-title-medium-weight)</code></td>
+        <td><code>750</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-amount-size</code></td>
+        <td><code>var(--md-sys-typescale-number-medium-size)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-amount-weight</code></td>
+        <td><code>var(--md-sys-typescale-number-medium-weight)</code></td>
+        <td><code>800</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-marker-height</code></td>
+        <td><code>var(--md-sys-spacing-xs)</code></td>
+        <td><code>8px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-marker-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-full)</code></td>
+        <td><code>999px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-category-blue-color</code></td>
+        <td><code>var(--md-sys-color-data-blue)</code></td>
+        <td><span class="swatch" style="background:#8fa2da"></span><code>#8fa2da</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-category-blue-soft-color</code></td>
+        <td><code>var(--md-sys-color-data-blue-soft)</code></td>
+        <td><span class="swatch" style="background:#9dbbf2"></span><code>#9dbbf2</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-category-neutral-color</code></td>
+        <td><code>var(--md-sys-color-data-neutral)</code></td>
+        <td><span class="swatch" style="background:#d8dbd6"></span><code>#d8dbd6</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-category-peach-color</code></td>
+        <td><code>var(--md-sys-color-data-peach)</code></td>
+        <td><span class="swatch" style="background:#f5be7f"></span><code>#f5be7f</code></td>
+      </tr><tr>
+        <td><code>--md-comp-data-row-category-pink-color</code></td>
+        <td><code>var(--md-sys-color-data-pink)</code></td>
+        <td><span class="swatch" style="background:#ff818d"></span><code>#ff818d</code></td>
+      </tr><tr>
+        <td><code>--md-comp-product-card-media-radius</code></td>
+        <td><code>var(--md-sys-shape-corner-md)</code></td>
+        <td><code>14px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-product-card-media-shadow</code></td>
+        <td><code>var(--md-sys-elevation-floating)</code></td>
+        <td><code>0 16px 36px rgba(14, 15, 12, 0.14)</code></td>
+      </tr><tr>
+        <td><code>--md-comp-product-card-label-color</code></td>
+        <td><code>var(--md-sys-color-on-background)</code></td>
+        <td><span class="swatch" style="background:#0e0f0c"></span><code>#0e0f0c</code></td>
+      </tr><tr>
+        <td><code>--md-comp-product-card-label-size</code></td>
+        <td><code>var(--md-sys-typescale-title-medium-size)</code></td>
+        <td><code>24px</code></td>
+      </tr><tr>
+        <td><code>--md-comp-product-card-label-weight</code></td>
+        <td><code>var(--md-sys-typescale-title-medium-weight)</code></td>
+        <td><code>750</code></td>
+      </tr></tbody>
+    </table></div>
+  </section>
+      </section>
+
+      
+      <section class="panel" id="doc-design-system-kickstart-md">
+      <span class="source">DESIGN_SYSTEM_KICKSTART.md</span>
+      <h1 id="doc-design-system-kickstart-md-design-system-extraction-kickstart">Design System Extraction Kickstart</h1>
+<p>Extract a reusable Wise mobile app design-system specification from the provided screenshots.</p>
+<p>Do not implement product screens yet. Do not scaffold app routes yet. Do not invent a landing page.</p>
+<h2 id="doc-design-system-kickstart-md-references">References</h2>
+<ul><li><code>ref/wise/screen-0.png</code>: onboarding/auth splash</li><li><code>ref/wise/screen-1.png</code>: home top content</li><li><code>ref/wise/screen-2.png</code>: home lower content</li><li><code>ref/wise/screen-3.png</code>: spending detail</li><li><code>ref/wise/screen-4.png</code>: cards tab</li></ul>
+<p>No Figma URL, production component library, token files, or source app routes were present in this input. The Mobbin footer watermark in each screenshot is source metadata, not product UI.</p>
+<h2 id="doc-design-system-kickstart-md-required-order">Required Order</h2>
+<ol><li>Fill <code>DESIGN_EVIDENCE_MAP.md</code>. Done.</li><li>Fill <code>DESIGN_PRINCIPLES.md</code>. Done.</li><li>Fill <code>DESIGN_ELEMENTS.md</code>. Done.</li><li>Fill <code>TOKEN_ARCHITECTURE.md</code> and <code>tokens/</code>. Done.</li><li>Fill <code>COMPONENT_INVENTORY.md</code>. Done.</li><li>Extract at least one primary component token spec. Done.</li><li>Fill <code>PAGE_COMPOSITION_RULES.md</code>, <code>INTERACTION_STATES.md</code>, and <code>ANTI_AI_STYLE_RULES.md</code>. Done.</li><li>Generate <code>docs/design-system/index.html</code>. Done at checkpoint.</li><li>Run token audit. Done at checkpoint.</li><li>Update <code>SESSION_STATE.md</code>. Done at checkpoint.</li><li>Stop and ask the user what to do next.</li></ol>
+<h2 id="doc-design-system-kickstart-md-boundary">Boundary</h2>
+<p>This package defines design-system rules and tokens. Product implementation begins only after the user approves the checkpoint.</p>
+    </section>
+<section class="panel" id="doc-session-state-md">
+      <span class="source">SESSION_STATE.md</span>
+      <h1 id="doc-session-state-md-design-system-session-state">Design System Session State</h1>
+<p>Update this file at every checkpoint.</p>
+<h2 id="doc-session-state-md-current-stage">Current Stage</h2>
+<ul><li>Stage: Initial Wise screenshot extraction complete</li><li>Last updated: 2026-05-26</li><li>AI tool / model: Codex / GPT-5</li></ul>
+<h2 id="doc-session-state-md-completed-outputs">Completed Outputs</h2>
+<ul><li>[x] DESIGN_EVIDENCE_MAP.md</li><li>[x] DESIGN_PRINCIPLES.md</li><li>[x] DESIGN_ELEMENTS.md</li><li>[x] TOKEN_ARCHITECTURE.md</li><li>[x] COMPONENT_INVENTORY.md</li><li>[x] Component token specs</li><li>[x] INTERACTION_STATES.md</li><li>[x] PAGE_COMPOSITION_RULES.md</li><li>[x] ANTI_AI_STYLE_RULES.md</li><li>[x] tokens/tokens-ref.css</li><li>[x] tokens/tokens-sys.css</li><li>[x] tokens/tokens-comp.css</li><li>[x] docs/design-system/index.html</li></ul>
+<h2 id="doc-session-state-md-key-design-decisions">Key Design Decisions</h2>
+<div class="table-wrap"><table><thead><tr><th>Decision</th><th>Evidence</th><th>Files updated</th></tr></thead><tbody><tr><td>Establish a screenshot-only Wise mobile design system using <code>ref -&gt; sys -&gt; comp</code> token inheritance.</td><td>S0-S4, E01-E15</td><td><code>TOKEN_ARCHITECTURE.md</code>, <code>tokens/*.css</code></td></tr><tr><td>Keep white app canvas with near-black text; use lime for primary actions and deep green for active state.</td><td>E01, E02, E03</td><td><code>DESIGN_ELEMENTS.md</code>, <code>DESIGN_PRINCIPLES.md</code>, <code>tokens/tokens-sys.css</code></td></tr><tr><td>Preserve mobile shell conventions: slot-based top app bars, fixed bottom navigation, safe-area reserve, and horizontal rail partial reveal.</td><td>E07, E08, E11</td><td><code>PAGE_COMPOSITION_RULES.md</code>, <code>COMPONENT_BOTTOM_NAVIGATION.md</code>, <code>COMPONENT_TOP_APP_BAR.md</code></td></tr><tr><td>Treat promo surfaces as the expressive layer: maroon/yellow fills, real product imagery, large rounded rectangles.</td><td>E06, E10</td><td><code>COMPONENT_PROMO_TILE.md</code>, <code>ANTI_AI_STYLE_RULES.md</code>, <code>tokens/tokens-comp.css</code></td></tr><tr><td>Keep operational/data rows flat, not card-wrapped; use alignment, category circles, and numeric hierarchy.</td><td>E09, E12, E13</td><td><code>COMPONENT_DATA_ROW.md</code>, <code>DESIGN_PRINCIPLES.md</code>, <code>PAGE_COMPOSITION_RULES.md</code></td></tr><tr><td>Scope shadow to product card media; avoid general elevated surfaces.</td><td>E06, S4</td><td><code>DESIGN_ELEMENTS.md</code>, <code>COMPONENT_PRODUCT_CARD.md</code>, <code>ANTI_AI_STYLE_RULES.md</code></td></tr></tbody></table></div>
+<h2 id="doc-session-state-md-token-layers-changed">Token Layers Changed</h2>
+<ul><li>Reference: Added 90 raw values for color, spacing, size, radius, type, opacity, shadow, duration, and easing.</li><li>System: Added 117 Wise semantic roles for colors and foreground pairs, spacing, shape, size, typography, states, elevation, and motion.</li><li>Component: Added 90 component slot tokens for action button, icon action, bottom navigation, top app bar, promo tile, data row, and product card media.</li></ul>
+<h2 id="doc-session-state-md-open-questions">Open Questions</h2>
+<ul><li>Only static mobile screenshots were provided. Desktop behavior, responsive web layout, and native transition behavior are inferred or intentionally blocked.</li><li>Error states are not visible and no error tokens were extracted.</li><li>Form inputs, transfer calculator internals, full card-management settings, contact lists, and multi-step onboarding are not fully evidenced.</li><li>Exact production font and brand token names are unknown; the package uses a system sans stack and extracted approximate colors.</li></ul>
+<h2 id="doc-session-state-md-verification">Verification</h2>
+<ul><li>Seeded extraction package from <code>assets/design-system-template/</code>.</li><li>Inspected all five Wise screenshots in <code>ref/wise/</code>.</li><li>Generated static docs with <code>node /Users/a04-0214-0320/.codex/skills/design-system-extractor/scripts/generate_docs_html.mjs .</code></li><li>Inspected generated HTML header/content presence.</li><li>Token audit passed with <code>node /Users/a04-0214-0320/.codex/skills/design-system-extractor/scripts/audit_tokens.mjs .</code></li><li>Audit result: 90 reference tokens, 117 system tokens, 90 component tokens, no issues.</li></ul>
+<h2 id="doc-session-state-md-generated-documentation">Generated Documentation</h2>
+<ul><li>HTML docs: <code>docs/design-system/index.html</code></li></ul>
+<h2 id="doc-session-state-md-recommended-next-prompt">Recommended Next Prompt</h2>
+<p>Review and refine this extraction against the Wise screenshots, then choose one next step: expand planned component tokens, generate Figma Variables/token export, create cross-agent instructions, or start a separate product implementation workspace from this design-system package.</p>
+    </section>
+<section class="panel" id="doc-design-evidence-map-md">
+      <span class="source">DESIGN_EVIDENCE_MAP.md</span>
+      <h1 id="doc-design-evidence-map-md-design-evidence-map">Design Evidence Map</h1>
+<p>This map traces every major Wise design-system decision back to the supplied mobile screenshots. The source set is screenshot-only; there is no production code, Figma metadata, or token file in the input.</p>
+<h2 id="doc-design-evidence-map-md-source-inventory">Source Inventory</h2>
+<div class="table-wrap"><table><thead><tr><th>Source ID</th><th>Type</th><th>Path / URL / Node</th><th>Screen or state</th><th>Notes</th><th>Confidence</th></tr></thead><tbody><tr><td>S0</td><td>image</td><td><code>ref/wise/screen-0.png</code></td><td>Onboarding/auth splash</td><td>Full-height first-run screen with progress bar, globe/coin product artwork, display headline, login/register buttons, and Apple sign-in. Mobbin footer watermark is not part of the product UI.</td><td>High</td></tr><tr><td>S1</td><td>image</td><td><code>ref/wise/screen-1.png</code></td><td>Home, top content</td><td>Profile avatar, earn pill, visibility icon, &quot;Introducing Interest&quot; heading, maroon promotional tile, transfer calculator preview, fixed bottom navigation.</td><td>High</td></tr><tr><td>S2</td><td>image</td><td><code>ref/wise/screen-2.png</code></td><td>Home, lower content</td><td>Exchange-rate update row, recent contact, &quot;Do more with Wise&quot; horizontal promo cards, fixed bottom navigation. Top of screenshot appears scrolled/cropped.</td><td>High</td></tr><tr><td>S3</td><td>image</td><td><code>ref/wise/screen-3.png</code></td><td>Spending detail</td><td>Centered title top bar, circular back action, settings icon, month selector, summary metrics, category spending rows.</td><td>High</td></tr><tr><td>S4</td><td>image</td><td><code>ref/wise/screen-4.png</code></td><td>Cards tab</td><td>Cards heading, order-card pill, card carousel, circular card actions, inverse wallet button, manage-card divider, fixed bottom navigation.</td><td>High</td></tr></tbody></table></div>
+<h2 id="doc-design-evidence-map-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source ID</th><th>Region</th><th>Observed pattern</th><th>Design decision</th><th>Affected output</th><th>Confidence</th></tr></thead><tbody><tr><td>E01</td><td>S0, S1, S2, S3, S4</td><td>Whole app canvas</td><td>Product screens sit on a clean white background with near-black primary text and muted gray secondary text.</td><td>Default app surface is white; hierarchy comes from type weight, accent color, spacing, and occasional muted surfaces rather than colored page backgrounds.</td><td><code>DESIGN_PRINCIPLES.md</code>, <code>DESIGN_ELEMENTS.md</code>, <code>tokens/tokens-ref.css</code>, <code>tokens/tokens-sys.css</code></td><td>High</td></tr><tr><td>E02</td><td>S0, S1, S4</td><td>Login/register buttons, earn/order pills, circular card action buttons</td><td>Primary actions use Wise lime fills with dark green/black labels. Shapes are pill or circular, with no border.</td><td>Primary action color is lime; primary action geometry is full pill or circle.</td><td><code>COMPONENT_ACTION_BUTTON.md</code>, <code>COMPONENT_ICON_ACTION.md</code>, <code>tokens/tokens-comp.css</code></td><td>High</td></tr><tr><td>E03</td><td>S1, S2, S3, S4</td><td>Bottom nav active state, selected month, progress bar, line chart, settings icon</td><td>Active UI states use a deep green, usually on white. Lime is reserved for positive/action surfaces, not every active mark.</td><td>Separate <code>primary</code> lime from <code>active</code> dark green in system tokens.</td><td><code>tokens/tokens-sys.css</code>, <code>INTERACTION_STATES.md</code>, <code>COMPONENT_BOTTOM_NAVIGATION.md</code></td><td>High</td></tr><tr><td>E04</td><td>S0, S1, S3, S4</td><td>Onboarding headline, screen titles, section headings, row labels</td><td>Typography is bold and direct: huge onboarding display text, large screen titles, heavy section labels, and strong numeric amounts.</td><td>Use a system sans stack with heavy weights; use display scale only for onboarding/hero moments, not normal UI labels.</td><td><code>DESIGN_PRINCIPLES.md</code>, <code>DESIGN_ELEMENTS.md</code>, <code>tokens/tokens-sys.css</code></td><td>High</td></tr><tr><td>E05</td><td>S1, S2, S3, S4</td><td>Profile avatar, back button, visibility button, month dots, category icons, card actions</td><td>Circular containers are common for affordances and identity. Circles use subtle gray, lime, or pastel fills with simple line icons.</td><td>Define reusable circular icon action and avatar/token patterns.</td><td><code>COMPONENT_ICON_ACTION.md</code>, <code>COMPONENT_TOP_APP_BAR.md</code>, <code>tokens/tokens-comp.css</code></td><td>High</td></tr><tr><td>E06</td><td>S1, S2, S4</td><td>Promotional tile, do-more tiles, card carousel</td><td>Large rounded rectangles carry color and product imagery. Corners are soft but not decorative blobs. Shadows are minimal and appear mainly under product card media.</td><td>Use rounded content tiles for promotional/media regions; avoid outlining every section.</td><td><code>COMPONENT_PROMO_TILE.md</code>, <code>PAGE_COMPOSITION_RULES.md</code>, <code>ANTI_AI_STYLE_RULES.md</code></td><td>High</td></tr><tr><td>E07</td><td>S1, S2, S4</td><td>Bottom navigation</td><td>Fixed bottom navigation has four items, a thin top divider, icon above label, active dark green, inactive gray, and iOS home-indicator spacing.</td><td>Bottom navigation is a core shell component with fixed safe-area behavior and compact icon-label anatomy.</td><td><code>COMPONENT_BOTTOM_NAVIGATION.md</code>, <code>PAGE_COMPOSITION_RULES.md</code>, <code>tokens/tokens-comp.css</code></td><td>High</td></tr><tr><td>E08</td><td>S1, S2, S3, S4</td><td>Top app regions</td><td>Top bars vary by context: home uses avatar/promo/visibility controls; detail uses circular back, centered title, settings icon; card tab uses right-aligned order pill.</td><td>Top app bar should be composed from avatar, text title, pill action, and icon action slots rather than one rigid layout.</td><td><code>COMPONENT_TOP_APP_BAR.md</code>, <code>COMPONENT_INVENTORY.md</code>, <code>PAGE_COMPOSITION_RULES.md</code></td><td>High</td></tr><tr><td>E09</td><td>S3</td><td>Spending rows</td><td>Spending categories are flat rows, not cards: colored circular icon on left, bold label, small colored progress mark, right-aligned amount and percent.</td><td>Data rows remain on the page canvas with alignment and spacing; do not wrap each row in a card.</td><td><code>COMPONENT_DATA_ROW.md</code>, <code>DESIGN_ELEMENTS.md</code>, <code>PAGE_COMPOSITION_RULES.md</code></td><td>High</td></tr><tr><td>E10</td><td>S1, S2</td><td>Promo content</td><td>Promotional surfaces use saturated maroon or yellow fields, large bold headlines, textured 3D/product artwork, and overlaid icon actions.</td><td>Marketing/promo components can use strong color blocks and bitmap/product media, but those treatments stay scoped to promo components.</td><td><code>COMPONENT_PROMO_TILE.md</code>, <code>ANTI_AI_STYLE_RULES.md</code>, <code>tokens/tokens-comp.css</code></td><td>High</td></tr><tr><td>E11</td><td>S2, S4</td><td>Horizontal promo cards and card carousel</td><td>Carousels show a partial next item, indicating horizontal scrolling and edge cropping.</td><td>Preserve horizontal scroll affordances and partial next-item reveal for tile/card rails.</td><td><code>PAGE_COMPOSITION_RULES.md</code>, <code>COMPONENT_PROMO_TILE.md</code></td><td>High</td></tr><tr><td>E12</td><td>S2, S4</td><td>Exchange update row, manage-card row, bottom nav divider</td><td>Hairline dividers and light gray outlines separate content; surfaces rarely use heavy borders.</td><td>Use outline tokens sparingly for separators, avatars, and inactive month circles.</td><td><code>tokens/tokens-sys.css</code>, <code>INTERACTION_STATES.md</code></td><td>High</td></tr><tr><td>E13</td><td>S1</td><td>Transfer calculator preview</td><td>Muted gray-green rounded surface holds chart content; chart line and active dot use dark green.</td><td>Analytical preview surfaces use a muted surface fill and dark green data strokes.</td><td><code>DESIGN_ELEMENTS.md</code>, <code>COMPONENT_INVENTORY.md</code>, <code>tokens/tokens-sys.css</code></td><td>Medium</td></tr><tr><td>E14</td><td>S0, S4</td><td>Apple sign-in and Apple Wallet button</td><td>External platform actions use near-black inverse containers, white labels, and platform iconography.</td><td>Add inverse action-button variant separate from lime primary actions.</td><td><code>COMPONENT_ACTION_BUTTON.md</code>, <code>tokens/tokens-comp.css</code></td><td>High</td></tr><tr><td>E15</td><td>S2</td><td>Recent contact</td><td>Contact avatar is an outlined initials circle with a small lime Wise badge overlay and label below.</td><td>Avatar/contact patterns use neutral outlines plus a small branded badge only when needed.</td><td><code>COMPONENT_INVENTORY.md</code>, <code>DESIGN_ELEMENTS.md</code></td><td>Medium</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-design-principles-md">
+      <span class="source">DESIGN_PRINCIPLES.md</span>
+      <h1 id="doc-design-principles-md-design-principles">Design Principles</h1>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Principle</th><th>Evidence</th><th>Implementation rule</th><th>Do</th><th>Don't</th></tr></thead><tbody><tr><td>1</td><td>White canvas, strong accents</td><td>E01, E02, E03</td><td>Keep the default app canvas white with near-black text. Use lime for primary/positive actions and deep green for selected/active states.</td><td>Use accent fills where the user can act or where state needs emphasis.</td><td>Do not tint the entire app background or make lime a global wash.</td></tr><tr><td>2</td><td>Bold hierarchy before decoration</td><td>E04, E09</td><td>Establish hierarchy with weight, scale, and alignment before adding surface treatment. Display typography is reserved for onboarding and major promotional moments.</td><td>Use heavy headings, bold row labels, and right-aligned numeric values.</td><td>Do not use oversized display type inside compact rows, nav, or controls.</td></tr><tr><td>3</td><td>Friendly circular controls</td><td>E02, E05, E08</td><td>Interactive controls should be pill-shaped or circular with generous touch targets and simple iconography.</td><td>Use full-radius pills for text actions and circles for icon actions.</td><td>Do not use sharp rectangular controls or thin outlined buttons for primary actions.</td></tr><tr><td>4</td><td>Flat operational density</td><td>E07, E09, E12</td><td>Routine app content stays flat on the page canvas. Separate with spacing, alignment, and occasional hairline dividers rather than card stacks.</td><td>Keep lists and settings rows unboxed unless the reference shows a true panel.</td><td>Do not wrap every row, section, or metric in a separate card.</td></tr><tr><td>5</td><td>Promo surfaces carry the expressive style</td><td>E06, E10, E11</td><td>Saturated color fields, collage-like product imagery, and large rounded rectangles belong to promotional or media-heavy components.</td><td>Scope vivid maroon, yellow, and textured imagery to promo tiles and product media.</td><td>Do not spread promo visuals into navigation, forms, data rows, or standard controls.</td></tr><tr><td>6</td><td>Mobile shell remains stable</td><td>E07, E08, E11</td><td>Preserve mobile-first shell behavior: top app composition, fixed bottom navigation, safe-area spacing, and horizontal rails with partial reveal.</td><td>Compose screens from stable top, content, and bottom shell regions.</td><td>Do not invent desktop dashboard chrome or generic web landing-page structure from these references.</td></tr><tr><td>7</td><td>Data is readable, not decorative</td><td>E03, E09, E13</td><td>Data views use clear numeric hierarchy, right alignment, muted helper text, and small color-coded markers.</td><td>Pair category color with icon/marker and keep amounts prominent.</td><td>Do not turn data rows into charts or colorful cards unless the evidence shows that pattern.</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-design-elements-md">
+      <span class="source">DESIGN_ELEMENTS.md</span>
+      <h1 id="doc-design-elements-md-design-elements">Design Elements</h1>
+<h2 id="doc-design-elements-md-color-system">Color System</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Recommended value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>App background</td><td><code>#ffffff</code></td><td>Primary screen canvas and bottom navigation surface</td><td>E01 shows every app screen on white.</td></tr><tr><td>Primary text</td><td><code>#0e0f0c</code></td><td>Headings, labels, amounts, icons on light surfaces</td><td>E01 and E04 show near-black as the dominant foreground.</td></tr><tr><td>Secondary text</td><td><code>#5f625d</code> to <code>#777a75</code></td><td>Helper text, percentages, inactive labels</td><td>E03, E09 show softer gray for supporting copy.</td></tr><tr><td>Subtle surface</td><td><code>#eef1ec</code></td><td>Calculator panel, circular muted controls, inactive surface fills</td><td>E05, E12, E13 show very light gray-green surfaces.</td></tr><tr><td>Outline/divider</td><td><code>#dcdfd9</code></td><td>Avatar outlines, row dividers, bottom-nav top rule, inactive month rings</td><td>E05 and E12 show hairline separators and neutral outlines.</td></tr><tr><td>Primary lime</td><td><code>#9fe870</code></td><td>CTA pills, action circles, promo arrow buttons, Wise badge</td><td>E02 repeats lime on all major actions.</td></tr><tr><td>Active dark green</td><td><code>#153d0a</code></td><td>Active nav, selected month, progress line, settings/back icons</td><td>E03 separates active state from lime CTA surfaces.</td></tr><tr><td>Inverse action</td><td><code>#050505</code></td><td>Apple sign-in and wallet buttons</td><td>E14 shows platform actions as black bars with white labels.</td></tr><tr><td>Promo maroon</td><td><code>#3b0306</code></td><td>Interest promo tile background</td><td>E10 shows a deep maroon promotional surface.</td></tr><tr><td>Highlight yellow</td><td><code>#fff176</code></td><td>&quot;Do more with Wise&quot; tiles</td><td>E10 shows pale saturated yellow promo surfaces.</td></tr><tr><td>Data category colors</td><td>Blue <code>#8fa2da</code>, pale blue <code>#9dbbf2</code>, neutral <code>#d8dbd6</code>, peach <code>#f5be7f</code>, pink <code>#ff818d</code></td><td>Spending category icon circles and micro bars</td><td>E09 shows category-specific pastel surfaces with black icons.</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-typography">Typography</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Font / weight / size guidance</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Typeface</td><td>System sans stack, e.g. <code>Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif</code></td><td>All product UI</td><td>The screenshots resemble iOS/system sans typography; no serif or display typeface is visible.</td></tr><tr><td>Onboarding display</td><td>44-48px, 900, tight line-height, uppercase</td><td>Splash headline only</td><td>E04 shows very large compressed all-caps copy on S0.</td></tr><tr><td>Screen title</td><td>34-40px, 800</td><td>Main tab headings such as &quot;Cards&quot;</td><td>E04 shows large, bold page titles.</td></tr><tr><td>Top app title</td><td>24-28px, 800</td><td>Centered detail titles such as &quot;Spending&quot;</td><td>E08 and S3 show a compact but heavy centered title.</td></tr><tr><td>Section title</td><td>26-32px, 800</td><td>&quot;Transfer calculator&quot;, &quot;Recent contacts&quot;, &quot;Do more with Wise&quot;</td><td>E04 shows strong section labels in the content stream.</td></tr><tr><td>Row label</td><td>20-24px, 750</td><td>Category/list row names</td><td>E09 shows row labels as prominent scan anchors.</td></tr><tr><td>Body/helper</td><td>16-18px, 400-500</td><td>Supporting text, captions, percentages, muted row details</td><td>E01, E09, E13 show lower-weight secondary copy.</td></tr><tr><td>Numeric amount</td><td>24-28px, 800, tabular numerals when available</td><td>Currency amounts and metric values</td><td>E09 uses strong right-aligned amounts.</td></tr><tr><td>Nav label</td><td>13-15px, 700 active and 500 inactive</td><td>Bottom navigation labels</td><td>E07 shows label weight/color change by active state.</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-shape-and-corners">Shape And Corners</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Full pill</td><td><code>999px</code></td><td>CTA pills, earn/order pills, Apple/wallet bars</td><td>E02 and E14 show fully rounded horizontal controls.</td></tr><tr><td>Circle</td><td><code>50%</code> / full radius on equal width-height</td><td>Icon actions, avatar containers, category markers, month dots</td><td>E05 repeats circles throughout controls and identity elements.</td></tr><tr><td>Large tile radius</td><td><code>28px</code></td><td>Promo tiles and large content/media panels</td><td>E06 and E10 show soft rounded promo rectangles.</td></tr><tr><td>Product card radius</td><td><code>14px</code></td><td>Card image/media rectangle</td><td>E06 and S4 show a smaller card-media radius than promo tiles.</td></tr><tr><td>Small radius</td><td><code>8px</code></td><td>Minor media, code/docs only, not common in app screenshots</td><td>Low-confidence fallback for implementation needs; large/circular forms dominate.</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-spacing-and-density">Spacing And Density</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Mobile screen gutter</td><td><code>16px</code> logical / about 48px in 3x screenshots</td><td>Main content left and right margins</td><td>E01, E07, E09 align content close to this inset.</td></tr><tr><td>Section gap</td><td><code>32px</code></td><td>Between content blocks and headings</td><td>E04, E06, E09 show substantial but not sparse vertical rhythm.</td></tr><tr><td>Row vertical gap</td><td><code>28px</code> to <code>32px</code></td><td>Spending list and settings rows</td><td>E09 shows large touch-friendly list rows without cards.</td></tr><tr><td>Inline control gap</td><td><code>12px</code> to <code>16px</code></td><td>Button groups, nav item internals, row icon-to-label</td><td>E02, E07, E09 show compact but clear inline spacing.</td></tr><tr><td>Tile padding</td><td><code>24px</code></td><td>Promo tile internal content</td><td>E10 shows large inset text over expressive color fields.</td></tr><tr><td>Bottom safe-area reserve</td><td><code>28px</code> plus nav content height</td><td>Fixed bottom navigation</td><td>E07 shows iOS home indicator space under nav labels.</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-elevation-and-depth">Elevation And Depth</h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Value</th><th>Usage</th><th>Evidence / rationale</th></tr></thead><tbody><tr><td>Flat default</td><td><code>none</code></td><td>App canvas, lists, nav, most controls</td><td>E01, E07, E09 show very little elevation.</td></tr><tr><td>Hairline separation</td><td><code>1px</code> outline/divider</td><td>Bottom nav top rule, manage-card divider, avatar rings</td><td>E12 shows border rather than shadow for separation.</td></tr><tr><td>Product media shadow</td><td>Soft, low-opacity shadow</td><td>Digital card carousel/media only</td><td>S4 shows shadow beneath card media; routine UI avoids it.</td></tr><tr><td>Overlay action layer</td><td>Slightly tinted circular fill</td><td>Close button over promo tile, chart highlight</td><td>E10 and E13 show local overlays, not global glass effects.</td></tr></tbody></table></div>
+<h2 id="doc-design-elements-md-iconography-and-imagery">Iconography And Imagery</h2>
+<p>Icons are simple line icons with rounded joins and consistent stroke weight. Use dark green for active/navigation icons, neutral gray for inactive icons, and near-black on category pastels. Icon-only actions need accessible names and a visible focus state.</p>
+<p>Imagery is concrete and product-specific: globe/coins on onboarding, textured 3D financial objects in promo tiles, and a realistic Wise/Visa card image in the cards tab. Do not replace these with generic abstract illustrations, gradient blobs, or stock-like atmosphere.</p>
+<p>The Mobbin footer watermark appears in every screenshot but is source metadata, not part of the Wise design system.</p>
+    </section>
+<section class="panel" id="doc-token-architecture-md">
+      <span class="source">TOKEN_ARCHITECTURE.md</span>
+      <h1 id="doc-token-architecture-md-token-architecture">Token Architecture</h1>
+<p>This package establishes the first token system for the Wise screenshot references. No source token files were present in the input, so the extraction uses the default three-layer inheritance model required by the extractor: <code>ref -&gt; sys -&gt; comp</code>.</p>
+<h2 id="doc-token-architecture-md-prefixes">Prefixes</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Prefix</th><th>Responsibility</th></tr></thead><tbody><tr><td>Reference</td><td><code>--md-ref-*</code></td><td>Raw values only: palette steps, size/space scale, radius, typography primitives, opacity, shadow, duration, easing</td></tr><tr><td>System</td><td><code>--md-sys-*</code></td><td>Shared Wise semantics: product colors, foreground pairs, spacing roles, shape roles, type roles, sizes, state roles, elevation, motion</td></tr><tr><td>Component</td><td><code>--md-comp-*</code></td><td>Component and composed-region slots referencing system tokens only</td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-inheritance">Inheritance</h2>
+<pre><code data-lang="txt">component token -&gt; system token -&gt; reference value</code></pre>
+<h2 id="doc-token-architecture-md-layer-rules">Layer Rules</h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Allowed</th><th>Forbidden</th></tr></thead><tbody><tr><td>Reference</td><td>raw color steps, sizes, weights, radius, opacity</td><td>semantic roles, component names</td></tr><tr><td>System</td><td>shared roles, foreground/background pairs, spacing roles</td><td>component anatomy</td></tr><tr><td>Component</td><td>component slots and states</td><td>raw values, direct reference values</td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-extracted-token-families">Extracted Token Families</h2>
+<div class="table-wrap"><table><thead><tr><th>Family</th><th>Reference layer</th><th>System layer</th><th>Component layer</th><th>Evidence</th></tr></thead><tbody><tr><td>Color</td><td>Neutral, lime, green, maroon, yellow, blue, gray, peach, pink steps</td><td>Background/surface, primary, active, inverse, highlight, muted, outline, data colors, state colors</td><td>Action buttons, icon actions, bottom navigation, top app bar, promo tile, data row, product card</td><td>E01-E15</td></tr><tr><td>Typography</td><td>System sans, size scale, weights, line heights</td><td>Display, headline, title, body, label, number roles</td><td>Button labels, nav labels, top-bar title, promo title/body, data labels/amounts, product-card label</td><td>E04, E07, E09</td></tr><tr><td>Spacing</td><td>0-64px scale</td><td>Screen gutter, block gaps, inline gaps, insets, control padding, safe-area spacing</td><td>Button padding, nav safe-area, app-bar padding, promo padding, data-row gaps</td><td>E02, E07, E09, E11</td></tr><tr><td>Shape</td><td>0, 8, 14, 20, 28, 999px</td><td>None, small, medium, large, extra-large, full</td><td>Pills, circles, promo tiles, product card media, data markers</td><td>E02, E05, E06</td></tr><tr><td>Size</td><td>16-320px scale</td><td>Icons, touch targets, controls, identity marks, fixed regions, visual regions</td><td>Action button height, icon action size, bottom-nav height, avatar size, promo min-height, data icon size</td><td>E05, E07, E10</td></tr><tr><td>State/motion/depth</td><td>Opacity, shadow, short durations, easing</td><td>Hover/pressed/focus/disabled, floating elevation, short/medium motion</td><td>Focus rings, pressed buttons, product-card media shadow</td><td>E05, E12, E14</td></tr></tbody></table></div>
+<h2 id="doc-token-architecture-md-foreground-pairing">Foreground Pairing</h2>
+<p>Every background-like system color has an explicit foreground pair. Required pairs include:</p>
+<ul><li><code>--md-sys-color-background</code> / <code>--md-sys-color-on-background</code></li><li><code>--md-sys-color-surface</code> / <code>--md-sys-color-on-surface</code></li><li><code>--md-sys-color-surface-muted</code> / <code>--md-sys-color-on-surface-muted</code></li><li><code>--md-sys-color-surface-emphasis</code> / <code>--md-sys-color-on-surface-emphasis</code></li><li><code>--md-sys-color-primary</code> / <code>--md-sys-color-on-primary</code></li><li><code>--md-sys-color-active</code> / <code>--md-sys-color-on-active</code></li><li><code>--md-sys-color-inverse</code> / <code>--md-sys-color-on-inverse</code></li><li><code>--md-sys-color-highlight</code> / <code>--md-sys-color-on-highlight</code></li></ul>
+<p>Component tokens must consume these pairs rather than assuming white or black foregrounds.</p>
+<h2 id="doc-token-architecture-md-naming-decisions">Naming Decisions</h2>
+<p>selected navigation, selected months, progress/chart strokes, and active icons.</p>
+<p>and <code>surface-emphasis</code> roles consumed primarily by promo components.</p>
+<p>and future charts can share them without making them global action semantics.</p>
+<ul><li>Lime <code>#9fe870</code> is <code>primary</code>, because it is used for CTAs and action fills.</li><li>Deep green <code>#153d0a</code> is <code>active</code> and <code>primary-strong</code>, because it marks</li><li>Yellow and maroon are not global page colors. They are system <code>highlight</code></li><li>Pastel spending colors are exposed as <code>data-*</code> system colors so category rows</li><li>Component names are intentionally confined to <code>--md-comp-*</code>.</li></ul>
+<h2 id="doc-token-architecture-md-required-audit">Required Audit</h2>
+<ul><li>No component token references a reference token directly.</li><li>No system token name includes component anatomy.</li><li>No reference token name includes semantic roles.</li><li>Every background-like system color has a matching foreground pair.</li></ul>
+<p>Run:</p>
+<pre><code data-lang="sh">node /Users/a04-0214-0320/.codex/skills/design-system-extractor/scripts/audit_tokens.mjs .</code></pre>
+<p>Current result: passed on 2026-05-26 with 90 reference tokens, 117 system tokens, and 90 component tokens.</p>
+    </section>
+<section class="panel" id="doc-component-inventory-md">
+      <span class="source">COMPONENT_INVENTORY.md</span>
+      <h1 id="doc-component-inventory-md-component-inventory">Component Inventory</h1>
+<p>Inventory repeated components and UI patterns from the references.</p>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Seen in</th><th>Status</th><th>Priority</th><th>Required tokens</th><th>Missing states</th><th>Notes</th></tr></thead><tbody><tr><td>Action button</td><td>S0, S1, S4</td><td>extracted</td><td>P0</td><td><code>--md-comp-action-button-*</code></td><td>Hover/focus/disabled/loading inferred; only default pressed-like visual available in screenshots</td><td>Covers lime primary pills and black inverse platform actions.</td></tr><tr><td>Icon action</td><td>S1, S2, S3, S4</td><td>extracted</td><td>P0</td><td><code>--md-comp-icon-action-*</code></td><td>Hover/focus/disabled inferred</td><td>Circular controls for back, visibility, close, arrow, settings-adjacent actions, and card actions.</td></tr><tr><td>Bottom navigation</td><td>S1, S2, S4</td><td>extracted</td><td>P0</td><td><code>--md-comp-bottom-navigation-*</code></td><td>Hover/focus inferred; active and inactive observed</td><td>Core mobile shell component with four items and safe-area reserve.</td></tr><tr><td>Top app bar</td><td>S1, S2, S3, S4</td><td>extracted</td><td>P0</td><td><code>--md-comp-top-app-bar-*</code>, icon-action, action-button tokens</td><td>Scroll/collapse behavior not visible</td><td>Flexible composition rather than a single rigid bar.</td></tr><tr><td>Promo tile</td><td>S1, S2</td><td>extracted</td><td>P1</td><td><code>--md-comp-promo-tile-*</code>, icon-action tokens</td><td>Loading/pressed/focus for overlay actions inferred</td><td>Covers maroon interest tile and yellow &quot;Do more&quot; rail tiles.</td></tr><tr><td>Data list row</td><td>S3</td><td>extracted</td><td>P1</td><td><code>--md-comp-data-row-*</code></td><td>Hover/focus/selected inferred for interactive variants</td><td>Spending category rows with icon circle, marker, label, amount, percent.</td></tr><tr><td>Product card media</td><td>S4</td><td>extracted</td><td>P1</td><td><code>--md-comp-product-card-*</code></td><td>Carousel state and loading not visible</td><td>Digital card visual and label treatment; tokens cover media radius/shadow and label.</td></tr><tr><td>Avatar / contact identity</td><td>S1, S2</td><td>planned</td><td>P2</td><td>Top app bar avatar tokens; likely future <code>contact-avatar</code> tokens</td><td>Presence, initials overflow, image avatar, badge placement variants</td><td>Observed as profile initials circle and contact initials with Wise badge.</td></tr><tr><td>Exchange update row</td><td>S2</td><td>planned</td><td>P2</td><td>Icon action, outline, row text tokens</td><td>Notification state, enabled/disabled state</td><td>A flat navigational row with circular icon, label, chevron.</td></tr><tr><td>Transfer calculator preview</td><td>S1</td><td>planned</td><td>P2</td><td>Surface-muted, data stroke, chart marker tokens</td><td>Full calculator form states not visible</td><td>Only lower preview is visible; needs more reference for complete component.</td></tr><tr><td>Month selector</td><td>S3</td><td>planned</td><td>P2</td><td>Circle, active, outline, muted text tokens</td><td>Horizontal scroll and disabled months not visible</td><td>Month chips use circular markers over labels.</td></tr><tr><td>Contact rail</td><td>S2</td><td>planned</td><td>P3</td><td>Avatar/contact identity tokens</td><td>Empty state, multiple contacts, overflow not visible</td><td>Single contact visible, insufficient for full rail spec.</td></tr><tr><td>Onboarding hero artwork</td><td>S0</td><td>out-of-scope</td><td>P3</td><td>Display type, primary action, inverse action tokens</td><td>Multiple onboarding steps not visible</td><td>Product artwork is reference imagery; not tokenized as a reusable UI component in this pass.</td></tr></tbody></table></div>
+<p>Status values: <code>extracted</code>, <code>planned</code>, <code>blocked</code>, <code>out-of-scope</code>.</p>
+    </section>
+<section class="panel" id="doc-component-spec-template-md">
+      <span class="source">COMPONENT_SPEC_TEMPLATE.md</span>
+      <h1 id="doc-component-spec-template-md-component-spec-template">Component Spec Template</h1>
+<p>Copy this template for each extracted component.</p>
+<h2 id="doc-component-spec-template-md-purpose">Purpose</h2>
+<h2 id="doc-component-spec-template-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-component-spec-template-md-anatomy">Anatomy</h2>
+<h2 id="doc-component-spec-template-md-variants">Variants</h2>
+<h2 id="doc-component-spec-template-md-states">States</h2>
+<p>Default, hover, pressed, focus-visible, disabled, selected/active, loading, error as applicable.</p>
+<h2 id="doc-component-spec-template-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody></tbody></table></div>
+<h2 id="doc-component-spec-template-md-layout-rules">Layout Rules</h2>
+<h2 id="doc-component-spec-template-md-content-rules">Content Rules</h2>
+<h2 id="doc-component-spec-template-md-accessibility-rules">Accessibility Rules</h2>
+<h2 id="doc-component-spec-template-md-do-don-t">Do / Don't</h2>
+<h2 id="doc-component-spec-template-md-implementation-notes">Implementation Notes</h2>
+    </section>
+<section class="panel" id="doc-interaction-states-md">
+      <span class="source">INTERACTION_STATES.md</span>
+      <h1 id="doc-interaction-states-md-interaction-states">Interaction States</h1>
+<p>Document global state behavior and token usage.</p>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Visual behavior</th><th>Required tokens</th><th>Accessibility notes</th></tr></thead><tbody><tr><td>Default</td><td>White or tokenized component surface, near-black text, lime only for primary actions, dark green for active marks.</td><td><code>--md-sys-color-background</code>, <code>--md-sys-color-on-background</code>, <code>--md-sys-color-primary</code>, <code>--md-sys-color-active</code></td><td>Ensure every component consumes a foreground/background pair.</td></tr><tr><td>Hover</td><td>Web-only inferred state. Use a subtle neutral layer; do not change component geometry or add shadows.</td><td><code>--md-sys-color-state-hover</code>, <code>--md-sys-state-hover-opacity</code></td><td>Hover cannot be the only indicator of interactivity.</td></tr><tr><td>Pressed</td><td>Primary lime actions can deepen to the pressed lime token. Flat rows may use a subtle state layer.</td><td><code>--md-sys-color-state-pressed</code>, <code>--md-sys-state-pressed-opacity</code></td><td>Keep layout stable; no size shift.</td></tr><tr><td>Focus-visible</td><td>Use a dark green 2px ring around the interactive hit area. Ring must be visible on white, lime, muted, inverse, and maroon surfaces.</td><td><code>--md-sys-color-state-focus</code>, <code>--md-sys-state-focus-ring-width</code></td><td>Keyboard focus is required for all controls, including icon-only actions and bottom navigation items.</td></tr><tr><td>Disabled</td><td>Use disabled surface/foreground tokens and reduced opacity. Preserve the original size and shape.</td><td><code>--md-sys-color-disabled</code>, <code>--md-sys-color-on-disabled</code>, <code>--md-sys-state-disabled-opacity</code></td><td>Disabled controls should expose disabled state semantically and avoid misleading focus behavior.</td></tr><tr><td>Selected / active</td><td>Use deep green for active navigation, selected months, settings/progress icons, and chart strokes. Do not use lime for selected nav.</td><td><code>--md-sys-color-active</code>, <code>--md-sys-color-on-active</code></td><td>Mark the active destination with semantic current-state attributes.</td></tr><tr><td>Loading</td><td>Not directly evidenced. If needed, reserve component dimensions and place progress inside the existing shape.</td><td>Component height/size tokens plus <code>--md-sys-motion-duration-medium</code></td><td>Avoid skeletons that introduce new card surfaces unless the loaded component already has a surface.</td></tr><tr><td>Error</td><td>Not visible in the supplied screenshots. Add error tokens only when error-state evidence or product requirements are available.</td><td>None extracted in this pass</td><td>Treat current error-state guidance as blocked, not normative.</td></tr></tbody></table></div>
+<h2 id="doc-interaction-states-md-motion">Motion</h2>
+<p>No animation frames are visible in the static screenshots. Use restrained motion only for standard interaction feedback:</p>
+<ul><li>Short duration: <code>--md-sys-motion-duration-short</code></li><li>Medium duration: <code>--md-sys-motion-duration-medium</code></li><li>Easing: <code>--md-sys-motion-easing-standard</code></li></ul>
+<p>Respect <code>prefers-reduced-motion</code>. Do not add ambient floating, staggered hero animation, or decorative motion unless future references show it.</p>
+    </section>
+<section class="panel" id="doc-page-composition-rules-md">
+      <span class="source">PAGE_COMPOSITION_RULES.md</span>
+      <h1 id="doc-page-composition-rules-md-page-composition-rules">Page Composition Rules</h1>
+<p>Document how pages should be assembled from foundations and components.</p>
+<h2 id="doc-page-composition-rules-md-viewport-and-app-shell">Viewport And App Shell</h2>
+<p>viewport around 393px logical width.</p>
+<p>fixed bottom navigation when inside the authenticated app.</p>
+<p>area.</p>
+<p>product app shell.</p>
+<ul><li>Evidence is mobile-only. Treat the primary target as an iOS-sized mobile app</li><li>Screens use a white app canvas, native status-bar space, content region, and</li><li>Keep content above the bottom navigation clear of the fixed region and safe</li><li>The Mobbin footer watermark in the reference images is not part of the</li></ul>
+<h2 id="doc-page-composition-rules-md-layout-rhythm">Layout Rhythm</h2>
+<p>scan vertically.</p>
+<p>feel.</p>
+<ul><li>Use <code>--md-sys-spacing-screen-gutter</code> for primary horizontal content insets.</li><li>Use section gaps rather than card wrappers to separate major content blocks.</li><li>Large headings sit close to their content but with enough breathing room to</li><li>Operational screens stay dense: do not inflate gaps to create a marketing</li></ul>
+<h2 id="doc-page-composition-rules-md-section-rules">Section Rules</h2>
+<p>contacts, settings, and card management rows.</p>
+<p>top titles for detail pages, e.g. &quot;Spending&quot;.</p>
+<ul><li>Use unframed sections for normal app content such as spending lists,</li><li>Use expressive rounded surfaces only for promo or media-heavy sections.</li><li>Place page titles as content headings on tab roots, e.g. &quot;Cards&quot;; use centered</li></ul>
+<h2 id="doc-page-composition-rules-md-lists-and-rows">Lists And Rows</h2>
+<p>a settings/detail row needs separation.</p>
+<ul><li>Data/list rows remain flat on the page canvas.</li><li>Use large leading circular icons for category rows and identity rows.</li><li>Right-align money amounts and percentages.</li><li>Use hairline dividers only when the reference shows a separation line or when</li></ul>
+<h2 id="doc-page-composition-rules-md-cards-and-surfaces">Cards And Surfaces</h2>
+<p>imagery.</p>
+<p>not.</p>
+<ul><li>Promo tiles use large rounded rectangles, saturated fills, and real product</li><li>Product card media may use subtle shadow; routine surfaces and rows should</li><li>Calculator/chart preview surfaces can use muted gray-green fills.</li><li>Avoid nested cards and row-as-card treatment.</li></ul>
+<h2 id="doc-page-composition-rules-md-navigation-regions">Navigation Regions</h2>
+<p>divider.</p>
+<p>use gray.</p>
+<p>action, icon action. Do not force a single layout across all screens.</p>
+<ul><li>Bottom navigation is fixed, four-up, white, and separated by a thin top</li><li>Active destination uses dark green icon and bold label; inactive destinations</li><li>Top app bars are composed from slots: avatar/back, centered title, pill</li></ul>
+<h2 id="doc-page-composition-rules-md-responsive-behavior">Responsive Behavior</h2>
+<p>spacing ratios and component dimensions.</p>
+<p>containers, they may show more items, but item anatomy and spacing remain unchanged.</p>
+<ul><li>With only mobile evidence, do not invent a desktop dashboard or sidebar.</li><li>For wider web containers, center a mobile shell or scale by preserving mobile</li><li>Horizontal rails should keep partial next-item reveal on mobile. On wider</li></ul>
+<h2 id="doc-page-composition-rules-md-composition-patterns">Composition Patterns</h2>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Evidence</th><th>Layout rule</th><th>Components</th><th>Tokens</th></tr></thead><tbody><tr><td>Onboarding/auth splash</td><td>S0, E02, E04, E14</td><td>Use a large white canvas, product artwork, huge display headline, paired primary buttons, and inverse platform action.</td><td>Action Button</td><td>Display type, primary, inverse, screen gutter, full radius</td></tr><tr><td>Home feed top</td><td>S1, E08, E10, E13</td><td>Compose top controls, section heading, large promo tile, then calculator preview.</td><td>Top App Bar, Promo Tile, Icon Action, Bottom Navigation</td><td>Primary, active, surface-emphasis, surface-muted</td></tr><tr><td>Home feed lower</td><td>S2, E11, E15</td><td>Flat update row, contact identity, then horizontal promo rail with partial next tile.</td><td>Icon Action, Promo Tile, Bottom Navigation</td><td>Outline, highlight, identity sizes, rail spacing</td></tr><tr><td>Spending detail</td><td>S3, E08, E09</td><td>Detail top bar, month selector, summary metrics, flat data rows.</td><td>Top App Bar, Icon Action, Data List Row</td><td>Active, data colors, number type, list gaps</td></tr><tr><td>Cards tab</td><td>S4, E02, E06, E07, E11, E14</td><td>Large content title, order-card pill, product card carousel, circular action trio, inverse wallet button, flat manage row.</td><td>Action Button, Icon Action, Product Card Media, Bottom Navigation</td><td>Primary, inverse, product media shadow, bottom-nav tokens</td></tr></tbody></table></div>
+    </section>
+<section class="panel" id="doc-anti-ai-style-rules-md">
+      <span class="source">ANTI_AI_STYLE_RULES.md</span>
+      <h1 id="doc-anti-ai-style-rules-md-anti-ai-style-rules">Anti-AI Style Rules</h1>
+<p>Use these project-specific constraints before recommending or implementing UI.</p>
+<h2 id="doc-anti-ai-style-rules-md-do-not-add-unless-evidenced">Do Not Add Unless Evidenced</h2>
+<ul><li>Background gradients</li><li>Glow blobs, bokeh orbs, abstract waves</li><li>Glassmorphism</li><li>Generic SaaS hero sections</li><li>Decorative illustration panels</li><li>Outlined card stacks</li><li>Row-as-card treatment</li><li>Extra whitespace beyond observed density</li><li>Extra radius, shadow, blur, or saturation</li></ul>
+<h2 id="doc-anti-ai-style-rules-md-project-specific-constraints">Project-Specific Constraints</h2>
+<p>app screens, not marketing website pages.</p>
+<p>waves, or decorative orbital graphics. None appear in the supplied app UI.</p>
+<p>selected action circles; deep green handles active state; maroon/yellow are scoped to promo tiles.</p>
+<p>Rows are flat and rely on alignment, icon circles, and spacing.</p>
+<p>clearly shadowed region.</p>
+<p>Use concrete Wise-style product/media assets when imagery is needed.</p>
+<p>list rows. Keep display type for onboarding and large promo titles.</p>
+<p>fixed white bar with a thin divider and iOS safe-area reserve.</p>
+<p>from these mobile-only references.</p>
+<p>inverse platform actions are filled black pills.</p>
+<p>type, but the text remains clearly readable in the screenshots.</p>
+<p>components.</p>
+<ul><li>Do not turn Wise app screens into landing pages. The references are product</li><li>Do not add gradient backgrounds, glow blobs, bokeh, glass panels, abstract</li><li>Do not make the UI a one-note lime theme. Lime is for primary actions and</li><li>Do not wrap standard rows, spending categories, or settings rows in cards.</li><li>Do not add heavy shadows to app chrome. Product card media is the only</li><li>Do not replace product-specific imagery with generic SaaS illustrations.</li><li>Do not use display-scale type inside compact controls, bottom navigation, or</li><li>Do not make bottom navigation floating, translucent, or blob-shaped. It is a</li><li>Do not invent desktop sidebars, analytics dashboards, or dense table layouts</li><li>Do not use outlined primary buttons. Primary actions are filled lime pills;</li><li>Do not let user-facing text overlap media. Promo tiles can layer media and</li><li>Do not include the Mobbin footer watermark in implementation or design-system</li></ul>
+    </section>
+<section class="panel" id="doc-component-action-button-md">
+      <span class="source">COMPONENT_ACTION_BUTTON.md</span>
+      <h1 id="doc-component-action-button-md-component-spec-action-button">Component Spec: Action Button</h1>
+<h2 id="doc-component-action-button-md-purpose">Purpose</h2>
+<p>High-emphasis text action used for account entry, account/card ordering, earn promotions, and platform wallet/sign-in actions.</p>
+<h2 id="doc-component-action-button-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E02</td><td>S0, S1, S4</td><td>Login/register, earn/order pills, circular action family</td><td>Lime fill and full pill geometry repeat across primary actions.</td></tr><tr><td>E14</td><td>S0, S4</td><td>Apple sign-in and Apple Wallet</td><td>Platform actions use a black inverse bar with white label and platform icon.</td></tr></tbody></table></div>
+<h2 id="doc-component-action-button-md-anatomy">Anatomy</h2>
+<ul><li>Container</li><li>Label</li><li>Optional leading icon for platform actions</li><li>State layer</li></ul>
+<h2 id="doc-component-action-button-md-variants">Variants</h2>
+<ul><li><code>primary</code>: lime container with dark green label.</li><li><code>inverse</code>: near-black container with white label and optional platform icon.</li><li><code>compact-pill</code>: same color contract as primary, shorter content width for top-bar actions.</li></ul>
+<h2 id="doc-component-action-button-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Use variant container and label tokens.</td></tr><tr><td>Hover</td><td>Web-only; apply subtle hover layer without changing shape.</td></tr><tr><td>Pressed</td><td>Use pressed container token for primary; inverse may reduce opacity via state layer.</td></tr><tr><td>Focus-visible</td><td>Draw a 2px dark green ring offset from the pill.</td></tr><tr><td>Disabled</td><td>Use disabled container and label tokens; preserve pill geometry.</td></tr><tr><td>Loading</td><td>Replace label content with centered progress indicator only when async action is active; keep width stable.</td></tr></tbody></table></div>
+<h2 id="doc-component-action-button-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-action-button-primary-container-color</code></td><td><code>--md-sys-color-primary</code></td><td>Lime primary fill</td><td>Default</td></tr><tr><td><code>--md-comp-action-button-primary-label-color</code></td><td><code>--md-sys-color-on-primary</code></td><td>Label on lime</td><td>Default</td></tr><tr><td><code>--md-comp-action-button-inverse-container-color</code></td><td><code>--md-sys-color-inverse</code></td><td>Black platform fill</td><td>Default</td></tr><tr><td><code>--md-comp-action-button-inverse-label-color</code></td><td><code>--md-sys-color-on-inverse</code></td><td>Label on inverse fill</td><td>Default</td></tr><tr><td><code>--md-comp-action-button-container-height</code></td><td><code>--md-sys-size-control-lg</code></td><td>Minimum button height</td><td>All</td></tr><tr><td><code>--md-comp-action-button-container-radius</code></td><td><code>--md-sys-shape-corner-full</code></td><td>Full pill shape</td><td>All</td></tr><tr><td><code>--md-comp-action-button-padding-inline</code></td><td><code>--md-sys-spacing-control-inline-lg</code></td><td>Horizontal inset</td><td>All</td></tr><tr><td><code>--md-comp-action-button-gap</code></td><td><code>--md-sys-spacing-inline-gap-md</code></td><td>Icon-label gap</td><td>Default</td></tr><tr><td><code>--md-comp-action-button-label-size</code></td><td><code>--md-sys-typescale-label-large-size</code></td><td>Label size</td><td>All</td></tr><tr><td><code>--md-comp-action-button-label-weight</code></td><td><code>--md-sys-typescale-label-large-weight</code></td><td>Label weight</td><td>All</td></tr><tr><td><code>--md-comp-action-button-focus-ring-color</code></td><td><code>--md-sys-color-state-focus</code></td><td>Keyboard focus ring</td><td>Focus-visible</td></tr><tr><td><code>--md-comp-action-button-pressed-container-color</code></td><td><code>--md-sys-color-state-pressed</code></td><td>Pressed lime state</td><td>Pressed</td></tr><tr><td><code>--md-comp-action-button-disabled-container-color</code></td><td><code>--md-sys-color-disabled</code></td><td>Disabled fill</td><td>Disabled</td></tr><tr><td><code>--md-comp-action-button-disabled-label-color</code></td><td><code>--md-sys-color-on-disabled</code></td><td>Disabled label</td><td>Disabled</td></tr></tbody></table></div>
+<h2 id="doc-component-action-button-md-layout-rules">Layout Rules</h2>
+<ul><li>Minimum height is <code>--md-comp-action-button-container-height</code>.</li><li>Radius is always full pill.</li><li>Text buttons can stretch to fill available width or size to content in top app bars.</li><li>Preserve label centering when a leading icon is present.</li><li>Use at least the platform-provided icon size when representing Apple/Wallet actions.</li></ul>
+<h2 id="doc-component-action-button-md-content-rules">Content Rules</h2>
+<ul><li>Labels are short commands: &quot;Log in&quot;, &quot;Register&quot;, &quot;Order a card&quot;.</li><li>Do not put explanatory copy inside the button.</li><li>Platform actions should include the platform mark and exact platform action label.</li></ul>
+<h2 id="doc-component-action-button-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Use native <code>button</code> or link semantics depending on behavior.</li><li>Provide a clear accessible name; icon is decorative when label is present.</li><li>Disabled buttons must not be focusable unless the platform requires explanatory focus behavior.</li><li>Maintain contrast between container and label tokens.</li></ul>
+<h2 id="doc-component-action-button-md-do-don-t">Do / Don't</h2>
+<ul><li>Do use lime for Wise-owned primary actions.</li><li>Do use inverse black only for platform/wallet sign-in actions.</li><li>Don't create outlined primary buttons; none are evidenced.</li><li>Don't use a rectangular radius or add shadows.</li></ul>
+<h2 id="doc-component-action-button-md-implementation-notes">Implementation Notes</h2>
+<p>The onboarding screen shows side-by-side primary action pills. Keep the same height and radius for both buttons and let width be determined by the layout container.</p>
+    </section>
+<section class="panel" id="doc-component-bottom-navigation-md">
+      <span class="source">COMPONENT_BOTTOM_NAVIGATION.md</span>
+      <h1 id="doc-component-bottom-navigation-md-component-spec-bottom-navigation">Component Spec: Bottom Navigation</h1>
+<h2 id="doc-component-bottom-navigation-md-purpose">Purpose</h2>
+<p>Fixed mobile app navigation for primary destinations: Home, Cards/Card, Recipients, and Payments.</p>
+<h2 id="doc-component-bottom-navigation-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E07</td><td>S1, S2, S4</td><td>Bottom navigation</td><td>Four item nav with icon above label, active dark green, inactive gray, and top divider.</td></tr><tr><td>E03</td><td>S1, S2, S4</td><td>Active state</td><td>Active nav item uses deep green rather than lime.</td></tr></tbody></table></div>
+<h2 id="doc-component-bottom-navigation-md-anatomy">Anatomy</h2>
+<ul><li>Fixed container</li><li>Top divider</li><li>Navigation item</li><li>Icon</li><li>Label</li><li>Safe-area/home-indicator reserve</li><li>Focus state</li></ul>
+<h2 id="doc-component-bottom-navigation-md-variants">Variants</h2>
+<ul><li><code>default</code>: white surface, four evenly distributed items.</li><li><code>active-item</code>: dark green icon and bold label.</li><li><code>inactive-item</code>: gray icon and regular/medium label.</li></ul>
+<h2 id="doc-component-bottom-navigation-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Container fixed to bottom with divider and safe-area reserve.</td></tr><tr><td>Hover</td><td>Web-only; subtle neutral state layer inside item hit area.</td></tr><tr><td>Pressed</td><td>Apply pressed state layer without moving layout.</td></tr><tr><td>Focus-visible</td><td>Ring or outline around the item hit area.</td></tr><tr><td>Selected / active</td><td>Dark green icon and label; label weight increases.</td></tr><tr><td>Disabled</td><td>Not observed; avoid disabled primary destinations unless product logic requires it.</td></tr></tbody></table></div>
+<h2 id="doc-component-bottom-navigation-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-bottom-navigation-container-color</code></td><td><code>--md-sys-color-surface</code></td><td>Bar surface</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-top-divider-color</code></td><td><code>--md-sys-color-outline</code></td><td>Hairline top separator</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-height</code></td><td><code>--md-sys-size-fixed-region-lg</code></td><td>Fixed region height</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-safe-area</code></td><td><code>--md-sys-spacing-safe-area</code></td><td>Home-indicator reserve</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-item-gap</code></td><td><code>--md-sys-spacing-xxs</code></td><td>Icon-label vertical gap</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-icon-size</code></td><td><code>--md-sys-size-icon-lg</code></td><td>Icon size</td><td>All</td></tr><tr><td><code>--md-comp-bottom-navigation-active-icon-color</code></td><td><code>--md-sys-color-active</code></td><td>Active icon</td><td>Selected</td></tr><tr><td><code>--md-comp-bottom-navigation-active-label-color</code></td><td><code>--md-sys-color-active</code></td><td>Active label</td><td>Selected</td></tr><tr><td><code>--md-comp-bottom-navigation-inactive-icon-color</code></td><td><code>--md-sys-color-subtle</code></td><td>Inactive icon</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-inactive-label-color</code></td><td><code>--md-sys-color-subtle</code></td><td>Inactive label</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-label-size</code></td><td><code>--md-sys-typescale-label-small-size</code></td><td>Label size</td><td>All</td></tr><tr><td><code>--md-comp-bottom-navigation-label-weight-active</code></td><td><code>--md-sys-typescale-label-medium-weight</code></td><td>Active label weight</td><td>Selected</td></tr><tr><td><code>--md-comp-bottom-navigation-label-weight-inactive</code></td><td><code>--md-sys-typescale-body-large-weight</code></td><td>Inactive label weight</td><td>Default</td></tr><tr><td><code>--md-comp-bottom-navigation-focus-ring-color</code></td><td><code>--md-sys-color-state-focus</code></td><td>Keyboard focus ring</td><td>Focus-visible</td></tr></tbody></table></div>
+<h2 id="doc-component-bottom-navigation-md-layout-rules">Layout Rules</h2>
+<ul><li>Keep four equal-width items.</li><li>Icon sits above label, centered.</li><li>The bar is fixed to the bottom on mobile and includes safe-area padding.</li><li>Content above the bar must reserve enough bottom padding so rows are not obscured.</li><li>Use a 1px divider; do not add shadow unless a native platform surface requires it.</li></ul>
+<h2 id="doc-component-bottom-navigation-md-content-rules">Content Rules</h2>
+<ul><li>Labels are one word when possible.</li><li>The Cards tab appears as &quot;Cards&quot; in S1/S2 and &quot;Card&quot; in S4; prefer the product route label used by the target app, but keep the same token contract.</li></ul>
+<h2 id="doc-component-bottom-navigation-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Use navigation semantics with one current item.</li><li>Set <code>aria-current=&quot;page&quot;</code> or platform equivalent for the active item.</li><li>Icon-only information is insufficient; keep visible labels.</li></ul>
+<h2 id="doc-component-bottom-navigation-md-do-don-t">Do / Don't</h2>
+<ul><li>Do keep active state dark green.</li><li>Do preserve the thin divider and safe-area reserve.</li><li>Don't use lime for selected nav labels.</li><li>Don't add badges, floating action buttons, or extra destinations without evidence.</li></ul>
+<h2 id="doc-component-bottom-navigation-md-implementation-notes">Implementation Notes</h2>
+<p>The Mobbin footer is outside the product UI. It should not be included below the bottom navigation in implementation.</p>
+    </section>
+<section class="panel" id="doc-component-data-row-md">
+      <span class="source">COMPONENT_DATA_ROW.md</span>
+      <h1 id="doc-component-data-row-md-component-spec-data-list-row">Component Spec: Data List Row</h1>
+<h2 id="doc-component-data-row-md-purpose">Purpose</h2>
+<p>Flat financial data row for spending categories and similar amount-based lists.</p>
+<h2 id="doc-component-data-row-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E09</td><td>S3</td><td>Spending category rows</td><td>Large pastel icon circle, bold label, small marker, right-aligned amount and percent.</td></tr><tr><td>E03</td><td>S3</td><td>Spending active/state colors</td><td>Dark green is used for active context, while category rows use pastel data colors.</td></tr></tbody></table></div>
+<h2 id="doc-component-data-row-md-anatomy">Anatomy</h2>
+<ul><li>Container</li><li>Leading category icon circle</li><li>Category icon</li><li>Main label</li><li>Small colored marker/progress bar</li><li>Right-aligned amount</li><li>Right-aligned percent/supporting text</li></ul>
+<h2 id="doc-component-data-row-md-variants">Variants</h2>
+<ul><li><code>amount-percent</code>: amount and percent stacked on the trailing side.</li><li><code>amount-only</code>: amount without percent, when no secondary metric exists.</li><li><code>interactive</code>: optional row click target for drill-down.</li></ul>
+<h2 id="doc-component-data-row-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Flat row on background with no card border.</td></tr><tr><td>Hover</td><td>Web-only; optional subtle surface-muted row highlight.</td></tr><tr><td>Pressed</td><td>Apply subtle state layer if row is interactive.</td></tr><tr><td>Focus-visible</td><td>Ring or outline around full row hit area.</td></tr><tr><td>Selected / active</td><td>Not observed for category rows; reserve dark green for parent active context.</td></tr><tr><td>Empty</td><td>Not observed; use planned empty-state guidance before implementing.</td></tr></tbody></table></div>
+<h2 id="doc-component-data-row-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-data-row-container-color</code></td><td><code>--md-sys-color-background</code></td><td>Row background</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-label-color</code></td><td><code>--md-sys-color-on-background</code></td><td>Category label</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-supporting-color</code></td><td><code>--md-sys-color-muted</code></td><td>Percent/helper text</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-amount-color</code></td><td><code>--md-sys-color-on-background</code></td><td>Amount value</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-icon-color</code></td><td><code>--md-sys-color-on-background</code></td><td>Icon stroke</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-icon-container-size</code></td><td><code>--md-sys-size-identity-lg</code></td><td>Category circle size</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-icon-size</code></td><td><code>--md-sys-size-icon-lg</code></td><td>Category icon size</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-icon-container-radius</code></td><td><code>--md-sys-shape-corner-full</code></td><td>Category circle shape</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-gap</code></td><td><code>--md-sys-spacing-inline-gap-lg</code></td><td>Icon/text gap</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-block-gap</code></td><td><code>--md-sys-spacing-block-gap-md</code></td><td>Gap between rows</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-label-size</code></td><td><code>--md-sys-typescale-title-medium-size</code></td><td>Label size</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-label-weight</code></td><td><code>--md-sys-typescale-title-medium-weight</code></td><td>Label weight</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-amount-size</code></td><td><code>--md-sys-typescale-number-medium-size</code></td><td>Amount size</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-amount-weight</code></td><td><code>--md-sys-typescale-number-medium-weight</code></td><td>Amount weight</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-marker-height</code></td><td><code>--md-sys-spacing-xs</code></td><td>Mini progress height</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-marker-radius</code></td><td><code>--md-sys-shape-corner-full</code></td><td>Mini progress radius</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-category-blue-color</code></td><td><code>--md-sys-color-data-blue</code></td><td>Shopping/personal care color</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-category-blue-soft-color</code></td><td><code>--md-sys-color-data-blue-soft</code></td><td>Eating-out color</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-category-neutral-color</code></td><td><code>--md-sys-color-data-neutral</code></td><td>General color</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-category-peach-color</code></td><td><code>--md-sys-color-data-peach</code></td><td>Bills color</td><td>Default</td></tr><tr><td><code>--md-comp-data-row-category-pink-color</code></td><td><code>--md-sys-color-data-pink</code></td><td>Groceries color</td><td>Default</td></tr></tbody></table></div>
+<h2 id="doc-component-data-row-md-layout-rules">Layout Rules</h2>
+<ul><li>Row stays flat on the app background.</li><li>Leading icon circle aligns with the label block, not with the trailing amount top alone.</li><li>Amounts and percentages are right-aligned.</li><li>Use tabular numerals where available for stable amount alignment.</li><li>Marker width can vary by percentage; height and radius remain tokenized.</li></ul>
+<h2 id="doc-component-data-row-md-content-rules">Content Rules</h2>
+<ul><li>Amount format follows the screenshot pattern: <code>38.42 SGD</code>, <code>26 SGD</code>.</li><li>Percent is secondary and should not compete with the amount.</li><li>Category labels are short nouns.</li></ul>
+<h2 id="doc-component-data-row-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Screen readers should receive combined data, e.g. &quot;Shopping, 38.42 SGD, 26 percent&quot;.</li><li>If row is interactive, use a single row action with clear focus treatment.</li><li>Do not rely on pastel color alone; keep label and icon visible.</li></ul>
+<h2 id="doc-component-data-row-md-do-don-t">Do / Don't</h2>
+<ul><li>Do keep data rows unboxed and aligned.</li><li>Do pair category colors with icon and marker.</li><li>Don't turn every category into a card.</li><li>Don't use lime for category colors unless a category actually requires it.</li></ul>
+<h2 id="doc-component-data-row-md-implementation-notes">Implementation Notes</h2>
+<p>This component can generalize to other financial lists, but right-aligned numeric hierarchy should remain consistent.</p>
+    </section>
+<section class="panel" id="doc-component-icon-action-md">
+      <span class="source">COMPONENT_ICON_ACTION.md</span>
+      <h1 id="doc-component-icon-action-md-component-spec-icon-action">Component Spec: Icon Action</h1>
+<h2 id="doc-component-icon-action-md-purpose">Purpose</h2>
+<p>Circular icon-only action for navigation, visibility, dismissal, progression, and card-management commands.</p>
+<h2 id="doc-component-icon-action-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E05</td><td>S1, S2, S3, S4</td><td>Profile, visibility, back, category, card action circles</td><td>Circular containers repeat across controls and identity markers.</td></tr><tr><td>E10</td><td>S1, S2</td><td>Promo close and arrow actions</td><td>Overlay actions keep the circular form while changing fill/icon color.</td></tr></tbody></table></div>
+<h2 id="doc-component-icon-action-md-anatomy">Anatomy</h2>
+<ul><li>Circular container</li><li>Centered icon</li><li>Optional state layer</li><li>Accessible label</li></ul>
+<h2 id="doc-component-icon-action-md-variants">Variants</h2>
+<ul><li><code>primary</code>: lime circle with dark green icon for high-emphasis card actions.</li><li><code>muted</code>: light neutral circle with dark green or near-black icon.</li><li><code>transparent</code>: no visible fill, used for standalone settings icons.</li><li><code>emphasis-overlay</code>: tinted dark circle over an expressive promo surface.</li></ul>
+<h2 id="doc-component-icon-action-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Use the variant fill and icon tokens.</td></tr><tr><td>Hover</td><td>Web-only; add subtle neutral overlay.</td></tr><tr><td>Pressed</td><td>Slightly darken primary or apply pressed state layer.</td></tr><tr><td>Focus-visible</td><td>2px dark green focus ring outside the circle.</td></tr><tr><td>Disabled</td><td>Reduce opacity and suppress pointer interactions.</td></tr><tr><td>Selected / active</td><td>Use dark green icon on white or active fill depending on context.</td></tr></tbody></table></div>
+<h2 id="doc-component-icon-action-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-icon-action-primary-container-color</code></td><td><code>--md-sys-color-primary</code></td><td>Lime action circle</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-muted-container-color</code></td><td><code>--md-sys-color-surface-muted</code></td><td>Subtle control fill</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-transparent-container-color</code></td><td><code>--md-sys-color-surface</code></td><td>Transparent/white action area</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-emphasis-container-color</code></td><td><code>--md-sys-color-surface-emphasis</code></td><td>Overlay circle on maroon promo</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-icon-color</code></td><td><code>--md-sys-color-primary-strong</code></td><td>Default dark green icon</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-muted-icon-color</code></td><td><code>--md-sys-color-on-surface-muted</code></td><td>Icon on neutral fill</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-inverse-icon-color</code></td><td><code>--md-sys-color-on-surface-emphasis</code></td><td>Icon on dark overlay</td><td>Default</td></tr><tr><td><code>--md-comp-icon-action-size</code></td><td><code>--md-sys-size-control-lg</code></td><td>Circle size</td><td>All</td></tr><tr><td><code>--md-comp-icon-action-icon-size</code></td><td><code>--md-sys-size-icon-md</code></td><td>Icon size</td><td>All</td></tr><tr><td><code>--md-comp-icon-action-radius</code></td><td><code>--md-sys-shape-corner-full</code></td><td>Circle shape</td><td>All</td></tr><tr><td><code>--md-comp-icon-action-focus-ring-color</code></td><td><code>--md-sys-color-state-focus</code></td><td>Focus ring</td><td>Focus-visible</td></tr></tbody></table></div>
+<h2 id="doc-component-icon-action-md-layout-rules">Layout Rules</h2>
+<ul><li>Minimum touch target is at least <code>--md-sys-size-touch-target</code>.</li><li>The icon is optically centered and should not resize the circle.</li><li>Keep icon stroke simple and rounded; avoid filled pictograms unless the platform mark requires it.</li></ul>
+<h2 id="doc-component-icon-action-md-content-rules">Content Rules</h2>
+<ul><li>Icon-only buttons require a non-visible accessible label.</li><li>Use familiar symbols for back, close, arrow, settings, card details, freeze, and PIN actions.</li></ul>
+<h2 id="doc-component-icon-action-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Use native <code>button</code> semantics for actions.</li><li>Do not rely on color alone when a destructive or stateful action is introduced; no destructive icon action is evidenced in this source set.</li><li>Focus-visible ring must remain visible on lime, white, muted, and maroon backgrounds.</li></ul>
+<h2 id="doc-component-icon-action-md-do-don-t">Do / Don't</h2>
+<ul><li>Do use circles for compact icon actions.</li><li>Do keep icon style line-based and utilitarian.</li><li>Don't place text inside circular icon actions.</li><li>Don't use glow, blur, or glass effects around controls.</li></ul>
+<h2 id="doc-component-icon-action-md-implementation-notes">Implementation Notes</h2>
+<p>Some screenshot icons are likely native/vector icon set equivalents. Use a consistent line icon library when implementing, and avoid mixing stroke weights.</p>
+    </section>
+<section class="panel" id="doc-component-product-card-md">
+      <span class="source">COMPONENT_PRODUCT_CARD.md</span>
+      <h1 id="doc-component-product-card-md-component-spec-product-card-media">Component Spec: Product Card Media</h1>
+<h2 id="doc-component-product-card-md-purpose">Purpose</h2>
+<p>Visual representation of a Wise card in a horizontal card-management carousel.</p>
+<h2 id="doc-component-product-card-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E06</td><td>S4</td><td>Digital card media</td><td>Realistic card image has rounded corners and a soft shadow.</td></tr><tr><td>E11</td><td>S4</td><td>Card carousel</td><td>Partial adjacent card is visible, implying horizontal scroll.</td></tr></tbody></table></div>
+<h2 id="doc-component-product-card-md-anatomy">Anatomy</h2>
+<ul><li>Media container</li><li>Card artwork image</li><li>Card label</li><li>Masked card detail text</li><li>Optional carousel page position</li></ul>
+<h2 id="doc-component-product-card-md-variants">Variants</h2>
+<ul><li><code>digital</code>: visible Wise/Visa card image with label and masked identifier.</li><li><code>adjacent-preview</code>: partially visible card preview at rail edge.</li></ul>
+<h2 id="doc-component-product-card-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Show card media with rounded corners, soft shadow, label below.</td></tr><tr><td>Hover</td><td>Web-only; no lift unless carousel affordance requires it.</td></tr><tr><td>Pressed</td><td>If card is selectable, use a subtle state layer outside media.</td></tr><tr><td>Focus-visible</td><td>Ring around the card item, not over the card artwork.</td></tr><tr><td>Loading</td><td>Reserve media aspect ratio and show neutral skeleton only if needed.</td></tr></tbody></table></div>
+<h2 id="doc-component-product-card-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-product-card-media-radius</code></td><td><code>--md-sys-shape-corner-md</code></td><td>Card artwork radius</td><td>Default</td></tr><tr><td><code>--md-comp-product-card-media-shadow</code></td><td><code>--md-sys-elevation-floating</code></td><td>Soft product media shadow</td><td>Default</td></tr><tr><td><code>--md-comp-product-card-label-color</code></td><td><code>--md-sys-color-on-background</code></td><td>Card label</td><td>Default</td></tr><tr><td><code>--md-comp-product-card-label-size</code></td><td><code>--md-sys-typescale-title-medium-size</code></td><td>Label size</td><td>Default</td></tr><tr><td><code>--md-comp-product-card-label-weight</code></td><td><code>--md-sys-typescale-title-medium-weight</code></td><td>Label weight</td><td>Default</td></tr></tbody></table></div>
+<h2 id="doc-component-product-card-md-layout-rules">Layout Rules</h2>
+<ul><li>Preserve card aspect ratio.</li><li>Use horizontal rail layout with partial previous/next card reveal.</li><li>Keep label and masked details centered beneath the media.</li><li>Do not add a wrapping card surface around the card image.</li></ul>
+<h2 id="doc-component-product-card-md-content-rules">Content Rules</h2>
+<ul><li>Mask sensitive card details.</li><li>Keep card label concise, e.g. &quot;Digital card&quot;.</li></ul>
+<h2 id="doc-component-product-card-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Provide an accessible label that includes card type and masked ending if available.</li><li>Do not expose full card numbers.</li><li>If carousel controls are added, make position and navigation accessible.</li></ul>
+<h2 id="doc-component-product-card-md-do-don-t">Do / Don't</h2>
+<ul><li>Do use realistic product card artwork.</li><li>Do preserve subtle media shadow.</li><li>Don't replace the card with an abstract placeholder.</li><li>Don't wrap the card in an extra outlined panel.</li></ul>
+<h2 id="doc-component-product-card-md-implementation-notes">Implementation Notes</h2>
+<p>The card media is one of the few places where shadow is evidenced. Avoid generalizing this shadow to all surfaces.</p>
+    </section>
+<section class="panel" id="doc-component-promo-tile-md">
+      <span class="source">COMPONENT_PROMO_TILE.md</span>
+      <h1 id="doc-component-promo-tile-md-component-spec-promo-tile">Component Spec: Promo Tile</h1>
+<h2 id="doc-component-promo-tile-md-purpose">Purpose</h2>
+<p>Expressive promotional block for product education, cross-sell tasks, and feature announcements.</p>
+<h2 id="doc-component-promo-tile-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E06</td><td>S1, S2</td><td>Interest tile and do-more rail</td><td>Large rounded rectangles with color fields and product imagery.</td></tr><tr><td>E10</td><td>S1, S2</td><td>Promo title, close, arrow, imagery</td><td>Promo tiles carry saturated color and bitmap/product artwork.</td></tr><tr><td>E11</td><td>S2</td><td>Horizontal rail</td><td>Multiple tiles can scroll horizontally with partial reveal.</td></tr></tbody></table></div>
+<h2 id="doc-component-promo-tile-md-anatomy">Anatomy</h2>
+<ul><li>Container</li><li>Title</li><li>Optional supporting text</li><li>Product/feature image</li><li>Optional close action</li><li>Optional trailing/progress action</li></ul>
+<h2 id="doc-component-promo-tile-md-variants">Variants</h2>
+<ul><li><code>emphasis</code>: maroon field, white text, textured imagery, overlay close and arrow actions.</li><li><code>highlight</code>: yellow field, near-black text, centered product illustration, optional close action.</li><li><code>rail</code>: fixed-width horizontal tile with partial next-item reveal.</li></ul>
+<h2 id="doc-component-promo-tile-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Use variant color, radius, inset, and image placement.</td></tr><tr><td>Hover</td><td>Web-only; child actions may show hover state, tile itself remains steady.</td></tr><tr><td>Pressed</td><td>Only if whole tile is clickable; use a subtle pressed layer.</td></tr><tr><td>Focus-visible</td><td>Apply focus ring to the clickable tile or internal action, not both at the same time.</td></tr><tr><td>Dismissed</td><td>Remove tile from layout and close gap according to product behavior.</td></tr><tr><td>Loading</td><td>Not observed; reserve image area if remote media loads.</td></tr></tbody></table></div>
+<h2 id="doc-component-promo-tile-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-promo-tile-primary-container-color</code></td><td><code>--md-sys-color-surface-emphasis</code></td><td>Maroon promo field</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-primary-label-color</code></td><td><code>--md-sys-color-on-surface-emphasis</code></td><td>Text on maroon</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-highlight-container-color</code></td><td><code>--md-sys-color-highlight</code></td><td>Yellow promo field</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-highlight-label-color</code></td><td><code>--md-sys-color-on-highlight</code></td><td>Text on yellow</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-radius</code></td><td><code>--md-sys-shape-corner-xl</code></td><td>Large tile corner</td><td>All</td></tr><tr><td><code>--md-comp-promo-tile-padding</code></td><td><code>--md-sys-spacing-inset-lg</code></td><td>Internal inset</td><td>All</td></tr><tr><td><code>--md-comp-promo-tile-gap</code></td><td><code>--md-sys-spacing-block-gap-sm</code></td><td>Title/body/media gap</td><td>All</td></tr><tr><td><code>--md-comp-promo-tile-min-height</code></td><td><code>--md-sys-size-visual-region-md</code></td><td>Vertical region size</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-title-size</code></td><td><code>--md-sys-typescale-headline-large-size</code></td><td>Promo headline size</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-title-weight</code></td><td><code>--md-sys-typescale-display-large-weight</code></td><td>Promo headline weight</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-body-size</code></td><td><code>--md-sys-typescale-body-large-size</code></td><td>Supporting copy size</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-body-weight</code></td><td><code>--md-sys-typescale-body-large-weight</code></td><td>Supporting copy weight</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-overlay-action-color</code></td><td><code>--md-sys-color-primary</code></td><td>Arrow/positive overlay action</td><td>Default</td></tr><tr><td><code>--md-comp-promo-tile-overlay-icon-color</code></td><td><code>--md-sys-color-primary-strong</code></td><td>Icon on overlay action</td><td>Default</td></tr></tbody></table></div>
+<h2 id="doc-component-promo-tile-md-layout-rules">Layout Rules</h2>
+<ul><li>Tiles use large rounded corners and no outline.</li><li>Do not put promo tiles inside another card.</li><li>Use real product/feature imagery with transparent or integrated background.</li><li>Horizontal rails should show part of the next tile to communicate scroll.</li><li>Close and arrow actions are circular and should not obscure important text.</li></ul>
+<h2 id="doc-component-promo-tile-md-content-rules">Content Rules</h2>
+<ul><li>Promo headlines are direct and bold.</li><li>Supporting copy may state risk or constraints, as in &quot;Capital at risk. Growth not guaranteed.&quot;</li><li>Do not use generic marketing filler copy in product screens.</li></ul>
+<h2 id="doc-component-promo-tile-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>If the tile is clickable, expose a single accessible name for the tile and keep nested controls reachable.</li><li>Dismiss buttons need labels such as &quot;Dismiss schedule transfer&quot;.</li><li>Images should be decorative unless they communicate required product information.</li></ul>
+<h2 id="doc-component-promo-tile-md-do-don-t">Do / Don't</h2>
+<ul><li>Do allow strong maroon/yellow fills inside promo components.</li><li>Do use product-specific bitmap or 3D-style assets.</li><li>Don't use gradients, glass, abstract waves, or decorative blobs.</li><li>Don't reuse promo colors as global background themes.</li></ul>
+<h2 id="doc-component-promo-tile-md-implementation-notes">Implementation Notes</h2>
+<p>The promotional style is intentionally more expressive than standard app rows. Keep that expression scoped so operational screens stay calm and readable.</p>
+    </section>
+<section class="panel" id="doc-component-top-app-bar-md">
+      <span class="source">COMPONENT_TOP_APP_BAR.md</span>
+      <h1 id="doc-component-top-app-bar-md-component-spec-top-app-bar">Component Spec: Top App Bar</h1>
+<h2 id="doc-component-top-app-bar-md-purpose">Purpose</h2>
+<p>Mobile top region that adapts per screen while reusing the same action, identity, and title slots.</p>
+<h2 id="doc-component-top-app-bar-md-evidence">Evidence</h2>
+<div class="table-wrap"><table><thead><tr><th>Evidence ID</th><th>Source</th><th>Region</th><th>Notes</th></tr></thead><tbody><tr><td>E08</td><td>S1, S2, S3, S4</td><td>Top app regions</td><td>Home, detail, and cards screens use different slot combinations.</td></tr><tr><td>E05</td><td>S1, S3</td><td>Avatar/back/visibility/settings controls</td><td>Circular and icon actions are the repeated top-bar building blocks.</td></tr></tbody></table></div>
+<h2 id="doc-component-top-app-bar-md-anatomy">Anatomy</h2>
+<ul><li>Container</li><li>Optional leading identity/avatar or back icon action</li><li>Optional centered title</li><li>Optional trailing pill action</li><li>Optional trailing icon action</li></ul>
+<h2 id="doc-component-top-app-bar-md-variants">Variants</h2>
+<ul><li><code>home</code>: leading avatar, trailing primary pill, trailing visibility icon.</li><li><code>detail</code>: leading circular back action, centered title, trailing icon action.</li><li><code>tab-title</code>: large page title in content with optional trailing primary pill.</li></ul>
+<h2 id="doc-component-top-app-bar-md-states">States</h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Rule</th></tr></thead><tbody><tr><td>Default</td><td>Slots align to screen gutter with white background.</td></tr><tr><td>Pressed</td><td>Individual child controls use action-button or icon-action pressed states.</td></tr><tr><td>Focus-visible</td><td>Individual child controls own focus treatment.</td></tr><tr><td>Scrolled</td><td>Not evidenced; do not introduce elevated/collapsed bars without more source.</td></tr></tbody></table></div>
+<h2 id="doc-component-top-app-bar-md-token-contract">Token Contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Component token</th><th>Maps to system token</th><th>Purpose</th><th>State</th></tr></thead><tbody><tr><td><code>--md-comp-top-app-bar-container-color</code></td><td><code>--md-sys-color-background</code></td><td>Bar background</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-title-color</code></td><td><code>--md-sys-color-on-background</code></td><td>Center title color</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-title-size</code></td><td><code>--md-sys-typescale-title-large-size</code></td><td>Center title size</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-title-weight</code></td><td><code>--md-sys-typescale-title-large-weight</code></td><td>Center title weight</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-height</code></td><td><code>--md-sys-size-fixed-region-md</code></td><td>Top region height</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-padding-inline</code></td><td><code>--md-sys-spacing-screen-gutter</code></td><td>Horizontal inset</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-action-gap</code></td><td><code>--md-sys-spacing-inline-gap-md</code></td><td>Gap between trailing controls</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-avatar-size</code></td><td><code>--md-sys-size-identity-md</code></td><td>Profile/avatar circle</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-avatar-border-color</code></td><td><code>--md-sys-color-outline-strong</code></td><td>Avatar outline</td><td>Default</td></tr><tr><td><code>--md-comp-top-app-bar-avatar-text-color</code></td><td><code>--md-sys-color-muted</code></td><td>Initials color</td><td>Default</td></tr></tbody></table></div>
+<h2 id="doc-component-top-app-bar-md-layout-rules">Layout Rules</h2>
+<ul><li>Top content uses the screen gutter.</li><li>Centered titles must remain visually centered even when leading and trailing controls differ in width.</li><li>Do not force all top bars into one rigid layout; compose the slots visible for the screen type.</li><li>Preserve status-bar/safe-area spacing when implemented natively or as a web app shell.</li></ul>
+<h2 id="doc-component-top-app-bar-md-content-rules">Content Rules</h2>
+<ul><li>Initials avatar text is uppercase and short.</li><li>Top-bar pill actions use concise command text such as &quot;Earn SGD 100&quot; or &quot;Order a card&quot;.</li><li>Detail titles are short nouns, e.g. &quot;Spending&quot;.</li></ul>
+<h2 id="doc-component-top-app-bar-md-accessibility-rules">Accessibility Rules</h2>
+<ul><li>Back action must have an accessible label.</li><li>Avatar/profile access must expose a descriptive accessible name.</li><li>Visibility toggle must expose current state to assistive technology.</li></ul>
+<h2 id="doc-component-top-app-bar-md-do-don-t">Do / Don't</h2>
+<ul><li>Do compose with Action Button and Icon Action components.</li><li>Do keep the bar white and flat.</li><li>Don't add top shadows, blur, or colored header bands.</li><li>Don't invent a desktop sidebar variant from these mobile references.</li></ul>
+<h2 id="doc-component-top-app-bar-md-implementation-notes">Implementation Notes</h2>
+<p>When a screen has a large content title such as &quot;Cards&quot;, treat it as page content below the top controls rather than as the centered top app bar title.</p>
+    </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* Reference tokens hold raw values only. */
+
+:root {
+  /* Color primitives */
+  --md-ref-color-neutral-0: #ffffff;
+  --md-ref-color-neutral-5: #f7f8f5;
+  --md-ref-color-neutral-8: #eef1ec;
+  --md-ref-color-neutral-12: #dcdfd9;
+  --md-ref-color-neutral-25: #c7cac4;
+  --md-ref-color-neutral-45: #777a75;
+  --md-ref-color-neutral-60: #5f625d;
+  --md-ref-color-neutral-95: #0e0f0c;
+  --md-ref-color-neutral-100: #050505;
+  --md-ref-color-lime-50: #b7ef8e;
+  --md-ref-color-lime-60: #9fe870;
+  --md-ref-color-lime-70: #85d957;
+  --md-ref-color-green-80: #1d4d12;
+  --md-ref-color-green-90: #153d0a;
+  --md-ref-color-maroon-95: #3b0306;
+  --md-ref-color-yellow-50: #fff176;
+  --md-ref-color-blue-45: #8fa2da;
+  --md-ref-color-blue-55: #9dbbf2;
+  --md-ref-color-gray-35: #d8dbd6;
+  --md-ref-color-peach-50: #f5be7f;
+  --md-ref-color-pink-55: #ff818d;
+
+  /* Space and size primitives */
+  --md-ref-space-0: 0px;
+  --md-ref-space-2: 2px;
+  --md-ref-space-4: 4px;
+  --md-ref-space-6: 6px;
+  --md-ref-space-8: 8px;
+  --md-ref-space-10: 10px;
+  --md-ref-space-12: 12px;
+  --md-ref-space-16: 16px;
+  --md-ref-space-20: 20px;
+  --md-ref-space-24: 24px;
+  --md-ref-space-28: 28px;
+  --md-ref-space-32: 32px;
+  --md-ref-space-40: 40px;
+  --md-ref-space-48: 48px;
+  --md-ref-space-56: 56px;
+  --md-ref-space-64: 64px;
+
+  --md-ref-size-16: 16px;
+  --md-ref-size-20: 20px;
+  --md-ref-size-24: 24px;
+  --md-ref-size-28: 28px;
+  --md-ref-size-32: 32px;
+  --md-ref-size-40: 40px;
+  --md-ref-size-48: 48px;
+  --md-ref-size-56: 56px;
+  --md-ref-size-64: 64px;
+  --md-ref-size-80: 80px;
+  --md-ref-size-96: 96px;
+  --md-ref-size-112: 112px;
+  --md-ref-size-168: 168px;
+  --md-ref-size-240: 240px;
+  --md-ref-size-320: 320px;
+
+  /* Radius primitives */
+  --md-ref-radius-0: 0px;
+  --md-ref-radius-8: 8px;
+  --md-ref-radius-14: 14px;
+  --md-ref-radius-20: 20px;
+  --md-ref-radius-28: 28px;
+  --md-ref-radius-999: 999px;
+
+  /* Typography primitives */
+  --md-ref-typeface-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-ref-font-size-12: 12px;
+  --md-ref-font-size-14: 14px;
+  --md-ref-font-size-16: 16px;
+  --md-ref-font-size-18: 18px;
+  --md-ref-font-size-20: 20px;
+  --md-ref-font-size-24: 24px;
+  --md-ref-font-size-28: 28px;
+  --md-ref-font-size-32: 32px;
+  --md-ref-font-size-40: 40px;
+  --md-ref-font-size-48: 48px;
+  --md-ref-font-size-56: 56px;
+  --md-ref-weight-400: 400;
+  --md-ref-weight-500: 500;
+  --md-ref-weight-650: 650;
+  --md-ref-weight-750: 750;
+  --md-ref-weight-800: 800;
+  --md-ref-weight-900: 900;
+  --md-ref-line-height-90: 0.9;
+  --md-ref-line-height-100: 1;
+  --md-ref-line-height-110: 1.1;
+  --md-ref-line-height-120: 1.2;
+  --md-ref-line-height-135: 1.35;
+  --md-ref-line-height-150: 1.5;
+
+  /* State, elevation, and motion primitives */
+  --md-ref-opacity-8: 0.08;
+  --md-ref-opacity-12: 0.12;
+  --md-ref-opacity-24: 0.24;
+  --md-ref-opacity-40: 0.4;
+  --md-ref-shadow-1: 0 16px 36px rgba(14, 15, 12, 0.14);
+  --md-ref-duration-120: 120ms;
+  --md-ref-duration-180: 180ms;
+  --md-ref-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}

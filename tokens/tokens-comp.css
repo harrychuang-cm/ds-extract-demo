@@ -1,0 +1,107 @@
+/* Component tokens map component slots to system tokens only. */
+
+:root {
+  /* Action button */
+  --md-comp-action-button-primary-container-color: var(--md-sys-color-primary);
+  --md-comp-action-button-primary-label-color: var(--md-sys-color-on-primary);
+  --md-comp-action-button-inverse-container-color: var(--md-sys-color-inverse);
+  --md-comp-action-button-inverse-label-color: var(--md-sys-color-on-inverse);
+  --md-comp-action-button-container-height: var(--md-sys-size-control-lg);
+  --md-comp-action-button-container-radius: var(--md-sys-shape-corner-full);
+  --md-comp-action-button-padding-inline: var(--md-sys-spacing-control-inline-lg);
+  --md-comp-action-button-gap: var(--md-sys-spacing-inline-gap-md);
+  --md-comp-action-button-label-font: var(--md-sys-typeface-plain);
+  --md-comp-action-button-label-size: var(--md-sys-typescale-label-large-size);
+  --md-comp-action-button-label-weight: var(--md-sys-typescale-label-large-weight);
+  --md-comp-action-button-focus-ring-color: var(--md-sys-color-state-focus);
+  --md-comp-action-button-pressed-container-color: var(--md-sys-color-state-pressed);
+  --md-comp-action-button-disabled-container-color: var(--md-sys-color-disabled);
+  --md-comp-action-button-disabled-label-color: var(--md-sys-color-on-disabled);
+
+  /* Icon action */
+  --md-comp-icon-action-primary-container-color: var(--md-sys-color-primary);
+  --md-comp-icon-action-muted-container-color: var(--md-sys-color-surface-muted);
+  --md-comp-icon-action-transparent-container-color: var(--md-sys-color-surface);
+  --md-comp-icon-action-emphasis-container-color: var(--md-sys-color-surface-emphasis);
+  --md-comp-icon-action-icon-color: var(--md-sys-color-primary-strong);
+  --md-comp-icon-action-muted-icon-color: var(--md-sys-color-on-surface-muted);
+  --md-comp-icon-action-inverse-icon-color: var(--md-sys-color-on-surface-emphasis);
+  --md-comp-icon-action-size: var(--md-sys-size-control-lg);
+  --md-comp-icon-action-icon-size: var(--md-sys-size-icon-md);
+  --md-comp-icon-action-radius: var(--md-sys-shape-corner-full);
+  --md-comp-icon-action-focus-ring-color: var(--md-sys-color-state-focus);
+
+  /* Bottom navigation */
+  --md-comp-bottom-navigation-container-color: var(--md-sys-color-surface);
+  --md-comp-bottom-navigation-top-divider-color: var(--md-sys-color-outline);
+  --md-comp-bottom-navigation-height: var(--md-sys-size-fixed-region-lg);
+  --md-comp-bottom-navigation-safe-area: var(--md-sys-spacing-safe-area);
+  --md-comp-bottom-navigation-item-gap: var(--md-sys-spacing-xxs);
+  --md-comp-bottom-navigation-icon-size: var(--md-sys-size-icon-lg);
+  --md-comp-bottom-navigation-active-icon-color: var(--md-sys-color-active);
+  --md-comp-bottom-navigation-active-label-color: var(--md-sys-color-active);
+  --md-comp-bottom-navigation-inactive-icon-color: var(--md-sys-color-subtle);
+  --md-comp-bottom-navigation-inactive-label-color: var(--md-sys-color-subtle);
+  --md-comp-bottom-navigation-label-size: var(--md-sys-typescale-label-small-size);
+  --md-comp-bottom-navigation-label-weight-active: var(--md-sys-typescale-label-medium-weight);
+  --md-comp-bottom-navigation-label-weight-inactive: var(--md-sys-typescale-body-large-weight);
+  --md-comp-bottom-navigation-focus-ring-color: var(--md-sys-color-state-focus);
+
+  /* Top app bar */
+  --md-comp-top-app-bar-container-color: var(--md-sys-color-background);
+  --md-comp-top-app-bar-title-color: var(--md-sys-color-on-background);
+  --md-comp-top-app-bar-title-size: var(--md-sys-typescale-title-large-size);
+  --md-comp-top-app-bar-title-weight: var(--md-sys-typescale-title-large-weight);
+  --md-comp-top-app-bar-height: var(--md-sys-size-fixed-region-md);
+  --md-comp-top-app-bar-padding-inline: var(--md-sys-spacing-screen-gutter);
+  --md-comp-top-app-bar-action-gap: var(--md-sys-spacing-inline-gap-md);
+  --md-comp-top-app-bar-avatar-size: var(--md-sys-size-identity-md);
+  --md-comp-top-app-bar-avatar-border-color: var(--md-sys-color-outline-strong);
+  --md-comp-top-app-bar-avatar-text-color: var(--md-sys-color-muted);
+
+  /* Promo tile */
+  --md-comp-promo-tile-primary-container-color: var(--md-sys-color-surface-emphasis);
+  --md-comp-promo-tile-primary-label-color: var(--md-sys-color-on-surface-emphasis);
+  --md-comp-promo-tile-highlight-container-color: var(--md-sys-color-highlight);
+  --md-comp-promo-tile-highlight-label-color: var(--md-sys-color-on-highlight);
+  --md-comp-promo-tile-radius: var(--md-sys-shape-corner-xl);
+  --md-comp-promo-tile-padding: var(--md-sys-spacing-inset-lg);
+  --md-comp-promo-tile-gap: var(--md-sys-spacing-block-gap-sm);
+  --md-comp-promo-tile-min-height: var(--md-sys-size-visual-region-md);
+  --md-comp-promo-tile-title-size: var(--md-sys-typescale-headline-large-size);
+  --md-comp-promo-tile-title-weight: var(--md-sys-typescale-display-large-weight);
+  --md-comp-promo-tile-body-size: var(--md-sys-typescale-body-large-size);
+  --md-comp-promo-tile-body-weight: var(--md-sys-typescale-body-large-weight);
+  --md-comp-promo-tile-overlay-action-color: var(--md-sys-color-primary);
+  --md-comp-promo-tile-overlay-icon-color: var(--md-sys-color-primary-strong);
+
+  /* Data list row */
+  --md-comp-data-row-container-color: var(--md-sys-color-background);
+  --md-comp-data-row-label-color: var(--md-sys-color-on-background);
+  --md-comp-data-row-supporting-color: var(--md-sys-color-muted);
+  --md-comp-data-row-amount-color: var(--md-sys-color-on-background);
+  --md-comp-data-row-icon-color: var(--md-sys-color-on-background);
+  --md-comp-data-row-icon-container-size: var(--md-sys-size-identity-lg);
+  --md-comp-data-row-icon-size: var(--md-sys-size-icon-lg);
+  --md-comp-data-row-icon-container-radius: var(--md-sys-shape-corner-full);
+  --md-comp-data-row-gap: var(--md-sys-spacing-inline-gap-lg);
+  --md-comp-data-row-block-gap: var(--md-sys-spacing-block-gap-md);
+  --md-comp-data-row-label-size: var(--md-sys-typescale-title-medium-size);
+  --md-comp-data-row-label-weight: var(--md-sys-typescale-title-medium-weight);
+  --md-comp-data-row-amount-size: var(--md-sys-typescale-number-medium-size);
+  --md-comp-data-row-amount-weight: var(--md-sys-typescale-number-medium-weight);
+  --md-comp-data-row-marker-height: var(--md-sys-spacing-xs);
+  --md-comp-data-row-marker-radius: var(--md-sys-shape-corner-full);
+  --md-comp-data-row-category-blue-color: var(--md-sys-color-data-blue);
+  --md-comp-data-row-category-blue-soft-color: var(--md-sys-color-data-blue-soft);
+  --md-comp-data-row-category-neutral-color: var(--md-sys-color-data-neutral);
+  --md-comp-data-row-category-peach-color: var(--md-sys-color-data-peach);
+  --md-comp-data-row-category-pink-color: var(--md-sys-color-data-pink);
+
+  /* Product card media */
+  --md-comp-product-card-media-radius: var(--md-sys-shape-corner-md);
+  --md-comp-product-card-media-shadow: var(--md-sys-elevation-floating);
+  --md-comp-product-card-label-color: var(--md-sys-color-on-background);
+  --md-comp-product-card-label-size: var(--md-sys-typescale-title-medium-size);
+  --md-comp-product-card-label-weight: var(--md-sys-typescale-title-medium-weight);
+}

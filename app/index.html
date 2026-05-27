@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wise Analytics Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path d="m21 21-4.3-4.3"></path>
+      <circle cx="11" cy="11" r="7"></circle>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M10 21h4"></path>
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8"></path>
+      <path d="M5 10v10h14V10"></path>
+    </symbol>
+    <symbol id="icon-pie" viewBox="0 0 24 24">
+      <path d="M11 3a9 9 0 1 0 9 9h-9z"></path>
+      <path d="M13 3v7h7a7 7 0 0 0-7-7z"></path>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <path d="M4 19V5"></path>
+      <path d="M4 19h16"></path>
+      <path d="M8 16V9"></path>
+      <path d="M12 16V6"></path>
+      <path d="M16 16v-4"></path>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 0 1 4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.3 7A2 2 0 0 1 7.1 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.1a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1z"></path>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="m22 2-7 20-4-9-9-4z"></path>
+      <path d="M22 2 11 13"></path>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"></path>
+      <path d="m7 10 5 5 5-5"></path>
+      <path d="M5 21h14"></path>
+    </symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24">
+      <path d="m17 2 4 4-4 4"></path>
+      <path d="M3 11V9a3 3 0 0 1 3-3h15"></path>
+      <path d="m7 22-4-4 4-4"></path>
+      <path d="M21 13v2a3 3 0 0 1-3 3H3"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14"></path>
+      <path d="M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 11v5"></path>
+      <path d="M12 8h.01"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"></path>
+      <path d="m13 6 6 6-6 6"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-frame">
+    <input class="state-radio" type="radio" name="view-mode" id="view-cash" checked>
+    <input class="state-radio" type="radio" name="view-mode" id="view-assets">
+    <input class="state-radio" type="radio" name="app-nav" id="nav-overview" checked>
+    <input class="state-radio" type="radio" name="app-nav" id="nav-breakdown">
+    <input class="state-radio" type="radio" name="app-nav" id="nav-trends">
+    <input class="state-radio" type="radio" name="app-nav" id="nav-settings">
+
+    <div class="mobile-shell">
+      <header class="top-app-bar">
+        <button class="icon-button icon-button-muted" type="button" aria-label="Open menu">
+          <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+
+        <div class="segmented segmented-top" role="group" aria-label="Account view">
+          <label for="view-cash">Cash</label>
+          <label for="view-assets">Assets</label>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button icon-button-muted" type="button" aria-label="Search">
+            <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+          </button>
+          <button class="icon-button icon-button-primary" type="button" aria-label="Notifications">
+            <svg aria-hidden="true"><use href="#icon-bell"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <section class="nav-panel panel-overview" aria-label="Overview">
+          <section class="hero-summary" aria-labelledby="summary-title">
+            <p class="eyebrow">Total balance</p>
+            <h1 id="summary-title">
+              <span class="view-copy view-copy-cash">4,280.96 SGD</span>
+              <span class="view-copy view-copy-assets">12,870.40 SGD</span>
+            </h1>
+            <p class="summary-note">
+              <span class="view-copy view-copy-cash">Available across three active currencies</span>
+              <span class="view-copy view-copy-assets">Portfolio value after card and transfer activity</span>
+            </p>
+          </section>
+
+          <section class="action-grid" aria-label="Quick actions">
+            <button class="action-grid-item" type="button">
+              <span class="action-icon"><svg aria-hidden="true"><use href="#icon-send"></use></svg></span>
+              <span>Send</span>
+            </button>
+            <button class="action-grid-item" type="button">
+              <span class="action-icon"><svg aria-hidden="true"><use href="#icon-download"></use></svg></span>
+              <span>Top up</span>
+            </button>
+            <button class="action-grid-item" type="button">
+              <span class="action-icon"><svg aria-hidden="true"><use href="#icon-repeat"></use></svg></span>
+              <span>Convert</span>
+            </button>
+            <button class="action-grid-item" type="button">
+              <span class="action-icon"><svg aria-hidden="true"><use href="#icon-plus"></use></svg></span>
+              <span>More</span>
+            </button>
+          </section>
+
+          <section class="period-section" aria-labelledby="activity-title">
+            <input class="state-radio" type="radio" name="period" id="period-week">
+            <input class="state-radio" type="radio" name="period" id="period-month" checked>
+            <input class="state-radio" type="radio" name="period" id="period-year">
+
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Insights</p>
+                <h2 id="activity-title">Activity</h2>
+              </div>
+              <div class="header-actions">
+                <button class="icon-inline" type="button" aria-label="About activity">
+                  <svg aria-hidden="true"><use href="#icon-info"></use></svg>
+                </button>
+                <button class="icon-inline" type="button" aria-label="Open activity details">
+                  <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="segmented segmented-body" role="group" aria-label="Activity period">
+              <label for="period-week">Week</label>
+              <label for="period-month">Month</label>
+              <label for="period-year">Year</label>
+            </div>
+
+            <div class="period-panels">
+              <div class="period-panel period-week-panel" aria-label="Weekly activity">
+                <span>860.20 SGD</span>
+                <strong>Weekly outflow</strong>
+              </div>
+              <div class="period-panel period-month-panel" aria-label="Monthly activity">
+                <span>2,418.65 SGD</span>
+                <strong>Monthly outflow</strong>
+              </div>
+              <div class="period-panel period-year-panel" aria-label="Yearly activity">
+                <span>22,940.10 SGD</span>
+                <strong>Yearly outflow</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="chart-section" aria-labelledby="allocation-title">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Allocation</p>
+                <h2 id="allocation-title">Where money moved</h2>
+              </div>
+              <button class="icon-inline" type="button" aria-label="Open allocation details">
+                <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+
+            <div class="analytics-surface">
+              <figure class="donut-figure" aria-labelledby="donut-title">
+                <div class="donut-chart" role="img" aria-label="Transfers 42 percent, card 29 percent, savings 18 percent, fees 11 percent">
+                  <div class="donut-hole">
+                    <strong id="donut-title">2,418</strong>
+                    <span>SGD</span>
+                  </div>
+                  <div class="donut-callout callout-transfers">
+                    <b>42%</b>
+                    <span>Transfers</span>
+                  </div>
+                  <div class="donut-callout callout-card">
+                    <b>29%</b>
+                    <span>Card</span>
+                  </div>
+                  <div class="donut-callout callout-savings">
+                    <b>18%</b>
+                    <span>Savings</span>
+                  </div>
+                </div>
+              </figure>
+
+              <div class="legend-list" aria-label="Allocation legend">
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-blue"></span>
+                  <span>Transfers</span>
+                  <strong>1,015 SGD</strong>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-soft"></span>
+                  <span>Card</span>
+                  <strong>701 SGD</strong>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-peach"></span>
+                  <span>Savings</span>
+                  <strong>435 SGD</strong>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-pink"></span>
+                  <span>Fees</span>
+                  <strong>267 SGD</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="chart-section" aria-labelledby="trend-title">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Trend</p>
+                <h2 id="trend-title">Monthly volume</h2>
+              </div>
+              <button class="icon-inline" type="button" aria-label="Open monthly volume details">
+                <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+
+            <div class="bar-chart" role="img" aria-label="Grouped bar chart comparing inbound and outbound money by month">
+              <div class="y-axis" aria-hidden="true">
+                <span>3k</span>
+                <span>2k</span>
+                <span>1k</span>
+                <span>0</span>
+              </div>
+              <div class="bar-plot">
+                <div class="gridline"></div>
+                <div class="gridline"></div>
+                <div class="gridline"></div>
+                <div class="bar-group">
+                  <span class="bar bar-in" style="--bar-height: 64%"></span>
+                  <span class="bar bar-out" style="--bar-height: 42%"></span>
+                  <b>Jun</b>
+                </div>
+                <div class="bar-group">
+                  <span class="bar bar-in" style="--bar-height: 70%"></span>
+                  <span class="bar bar-out" style="--bar-height: 56%"></span>
+                  <b>Jul</b>
+                </div>
+                <div class="bar-group">
+                  <span class="bar bar-in" style="--bar-height: 48%"></span>
+                  <span class="bar bar-out" style="--bar-height: 74%"></span>
+                  <b>Aug</b>
+                </div>
+                <div class="bar-group">
+                  <span class="bar bar-in" style="--bar-height: 82%"></span>
+                  <span class="bar bar-out" style="--bar-height: 61%"></span>
+                  <b>Sep</b>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="nav-panel panel-breakdown" aria-label="Breakdown">
+          <div class="section-header compact-title">
+            <div>
+              <p class="eyebrow">Categories</p>
+              <h2>Breakdown</h2>
+            </div>
+          </div>
+          <div class="data-list">
+            <div class="data-row">
+              <span class="row-marker swatch-blue"></span>
+              <div>
+                <strong>Transfers</strong>
+                <span>Cross-border payments</span>
+              </div>
+              <b>1,015 SGD</b>
+            </div>
+            <div class="data-row">
+              <span class="row-marker swatch-soft"></span>
+              <div>
+                <strong>Card</strong>
+                <span>Digital card activity</span>
+              </div>
+              <b>701 SGD</b>
+            </div>
+            <div class="data-row">
+              <span class="row-marker swatch-peach"></span>
+              <div>
+                <strong>Savings</strong>
+                <span>Jar transfers</span>
+              </div>
+              <b>435 SGD</b>
+            </div>
+          </div>
+        </section>
+
+        <section class="nav-panel panel-trends" aria-label="Trends">
+          <div class="section-header compact-title">
+            <div>
+              <p class="eyebrow">Forecast</p>
+              <h2>Trends</h2>
+            </div>
+          </div>
+          <div class="analytics-surface trend-card">
+            <p class="eyebrow">Projected balance</p>
+            <strong>5,120 SGD</strong>
+            <span>Based on the current monthly pace.</span>
+          </div>
+        </section>
+
+        <section class="nav-panel panel-settings" aria-label="Settings">
+          <div class="section-header compact-title">
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h2>Settings</h2>
+            </div>
+          </div>
+          <div class="data-list">
+            <button class="settings-row" type="button">Currency display <span>SGD</span></button>
+            <button class="settings-row" type="button">Budget alerts <span>On</span></button>
+            <button class="settings-row" type="button">Export reports <span>CSV</span></button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <label class="bottom-nav-item" for="nav-overview" aria-label="Overview">
+          <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+        </label>
+        <label class="bottom-nav-item" for="nav-breakdown" aria-label="Breakdown">
+          <svg aria-hidden="true"><use href="#icon-pie"></use></svg>
+        </label>
+        <label class="bottom-nav-item" for="nav-trends" aria-label="Trends">
+          <svg aria-hidden="true"><use href="#icon-chart"></use></svg>
+        </label>
+        <label class="bottom-nav-item" for="nav-settings" aria-label="Settings">
+          <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+        </label>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>
